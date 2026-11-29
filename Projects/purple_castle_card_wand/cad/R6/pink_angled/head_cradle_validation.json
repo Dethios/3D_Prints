@@ -1,0 +1,136 @@
+{
+  "fixture_STL": {
+    "sha256": "fcebbfc6a8bf3b4d51ba526b175b3b852f70565019bd1e928a0937d47d1e8b95",
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_shells": 1,
+    "bounds_mm": [
+      [
+        -59.0,
+        -66.0,
+        0.0
+      ],
+      [
+        59.0,
+        2.0,
+        108.54
+      ]
+    ],
+    "volume_mm3": 14645.869073
+  },
+  "static_fixture_intersection_mm3": 2.6e-06,
+  "by_color_mm3": {
+    "pink": 2.6e-06,
+    "white": 0.0,
+    "white_scrolls": 0.0,
+    "gold": 0.0,
+    "light_blue": 0.0
+  },
+  "guard_intersections_and_clearances": {
+    "card_swept_access": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 2.0
+    },
+    "female_bore_R6p25": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 0.4132
+    }
+  },
+  "main_fixture_extraction_after_cuts": {
+    "samples": 285,
+    "direction_print": [
+      0,
+      0,
+      -1
+    ],
+    "max_intersection_mm3": 0.0,
+    "small_cut_tips_trimmed_flush": 11
+  },
+  "first_layer_geometric_section_z0p1_mm2": 2184.9319,
+  "nominal_layers": [
+    {
+      "nominal_step_mm": 0.16,
+      "layer_starts": [
+        {
+          "z_mm": 1.24,
+          "area_mm2": 0.114014,
+          "bounds_xy_mm": [
+            -0.852,
+            -0.019,
+            0.852,
+            0.086
+          ],
+          "fixture_overlap_mm2": 0.100773,
+          "distance_to_fixture_mm": 0.0
+        },
+        {
+          "z_mm": 107.8,
+          "area_mm2": 2.228704,
+          "bounds_xy_mm": [
+            -5.703,
+            -53.736,
+            5.703,
+            -53.537
+          ],
+          "fixture_overlap_mm2": 2.228704,
+          "distance_to_fixture_mm": 0.0
+        },
+        {
+          "z_mm": 108.12,
+          "area_mm2": 0.517279,
+          "bounds_xy_mm": [
+            -1.691,
+            -54.381,
+            1.691,
+            -54.152
+          ],
+          "fixture_overlap_mm2": 0.517279,
+          "distance_to_fixture_mm": 0.0
+        }
+      ],
+      "unanchored_fixture_starts_over_0p10_mm2": []
+    },
+    {
+      "nominal_step_mm": 0.2,
+      "layer_starts": [
+        {
+          "z_mm": 1.3,
+          "area_mm2": 0.465903,
+          "bounds_xy_mm": [
+            -1.344,
+            -0.047,
+            1.344,
+            0.214
+          ],
+          "fixture_overlap_mm2": 0.288752,
+          "distance_to_fixture_mm": 0.0
+        },
+        {
+          "z_mm": 107.9,
+          "area_mm2": 5.273391,
+          "bounds_xy_mm": [
+            -5.957,
+            -53.782,
+            5.957,
+            -53.322
+          ],
+          "fixture_overlap_mm2": 5.273391,
+          "distance_to_fixture_mm": 0.0
+        },
+        {
+          "z_mm": 108.1,
+          "area_mm2": 0.351063,
+          "bounds_xy_mm": [
+            -1.491,
+            -54.372,
+            1.491,
+            -54.195
+          ],
+          "fixture_overlap_mm2": 0.351063,
+          "distance_to_fixture_mm": 0.0
+        }
+      ],
+      "unanchored_fixture_starts_over_0p10_mm2": []
+    }
+  ]
+}

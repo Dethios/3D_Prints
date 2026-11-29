@@ -1,0 +1,229 @@
+{
+  "plate": "head",
+  "units": "mm",
+  "fixture_already_in_print_coordinates": true,
+  "controlled_contacts": [
+    {
+      "kind": "starter neck",
+      "print_cut_box": [
+        -1.0,
+        1.0,
+        -0.88,
+        0.97,
+        0.63,
+        0.9
+      ]
+    },
+    {
+      "kind": "rear pad",
+      "assembly_site_xyz_mm": [
+        -4.0,
+        53.0,
+        -2.9
+      ],
+      "assembly_cut_box": [
+        -4.64,
+        -3.36,
+        51.97,
+        54.03,
+        -3.77,
+        -3.35
+      ]
+    },
+    {
+      "kind": "rear pad",
+      "assembly_site_xyz_mm": [
+        -23.0,
+        23.0,
+        -2.9
+      ],
+      "assembly_cut_box": [
+        -23.64,
+        -22.36,
+        21.97,
+        24.03,
+        -3.77,
+        -3.35
+      ]
+    },
+    {
+      "kind": "rear pad",
+      "assembly_site_xyz_mm": [
+        -30.0,
+        -16.0,
+        -2.9
+      ],
+      "assembly_cut_box": [
+        -30.64,
+        -29.36,
+        -17.03,
+        -14.97,
+        -3.77,
+        -3.35
+      ]
+    },
+    {
+      "kind": "rear pad",
+      "assembly_site_xyz_mm": [
+        -21.0,
+        -47.0,
+        -2.9
+      ],
+      "assembly_cut_box": [
+        -21.64,
+        -20.36,
+        -48.03,
+        -45.97,
+        -3.77,
+        -3.35
+      ]
+    },
+    {
+      "kind": "rear pad",
+      "assembly_site_xyz_mm": [
+        -52.0,
+        13.0,
+        -2.9
+      ],
+      "assembly_cut_box": [
+        -52.64,
+        -51.36,
+        11.97,
+        14.03,
+        -3.77,
+        -3.35
+      ]
+    },
+    {
+      "kind": "rear pad",
+      "assembly_site_xyz_mm": [
+        4.0,
+        53.0,
+        -2.9
+      ],
+      "assembly_cut_box": [
+        3.36,
+        4.64,
+        51.97,
+        54.03,
+        -3.77,
+        -3.35
+      ]
+    },
+    {
+      "kind": "rear pad",
+      "assembly_site_xyz_mm": [
+        23.0,
+        23.0,
+        -2.9
+      ],
+      "assembly_cut_box": [
+        22.36,
+        23.64,
+        21.97,
+        24.03,
+        -3.77,
+        -3.35
+      ]
+    },
+    {
+      "kind": "rear pad",
+      "assembly_site_xyz_mm": [
+        30.0,
+        -16.0,
+        -2.9
+      ],
+      "assembly_cut_box": [
+        29.36,
+        30.64,
+        -17.03,
+        -14.97,
+        -3.77,
+        -3.35
+      ]
+    },
+    {
+      "kind": "rear pad",
+      "assembly_site_xyz_mm": [
+        21.0,
+        -47.0,
+        -2.9
+      ],
+      "assembly_cut_box": [
+        20.36,
+        21.64,
+        -48.03,
+        -45.97,
+        -3.77,
+        -3.35
+      ]
+    },
+    {
+      "kind": "rear pad",
+      "assembly_site_xyz_mm": [
+        52.0,
+        13.0,
+        -2.9
+      ],
+      "assembly_cut_box": [
+        51.36,
+        52.64,
+        11.97,
+        14.03,
+        -3.77,
+        -3.35
+      ]
+    }
+  ],
+  "gapped_contacts": [
+    {
+      "kind": "starter shoe wings",
+      "print_bounds_xyz": [
+        [
+          -4.5,
+          -1.6,
+          0
+        ],
+        [
+          4.5,
+          1.7,
+          2.32
+        ]
+      ],
+      "vertical_gap_mm": 0.18
+    },
+    {
+      "kind": "exterior rear socket shoulder",
+      "print_bounds_xyz": [
+        [
+          -6.3,
+          -54.52,
+          105.3
+        ],
+        [
+          6.3,
+          -53.18,
+          108.54
+        ]
+      ],
+      "vertical_gap_mm": 0.2
+    }
+  ],
+  "release_direction_print_xyz": [
+    0,
+    0,
+    -1
+  ],
+  "bounds_print_mm": [
+    [
+      -59.0,
+      -66.0,
+      0.0
+    ],
+    [
+      59.0,
+      2.0,
+      108.54
+    ]
+  ]
+}

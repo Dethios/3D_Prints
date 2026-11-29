@@ -1,5 +1,7 @@
 # Castle card wand R6 · K2 0.6 mm PLA trials
 
+The [soft-pink two-piece variant](../R6_06_Pink_Angled/README.md) includes the integral bow and the two angled print cradles.
+
 ## Creality Print production plates
 
 Open these projects in Creality Print 7.3.3 with the **K2 0.6 mm nozzle** and the CFS loading order below. The three projects cover the complete R6 wand.

@@ -1,0 +1,95 @@
+{
+  "palette_sRGB": {
+    "pink": "#f393c3",
+    "gold": "#f2bb55",
+    "white": "#fffef9",
+    "light_blue": "#add8ee"
+  },
+  "STEP_solid_feature_groups_from_R6_artwork": {
+    "gold": [
+      [
+        "right-flag"
+      ],
+      [
+        "left-flag"
+      ],
+      [
+        "high-flag"
+      ],
+      [
+        "mickey"
+      ]
+    ],
+    "white_scrolls": [
+      [
+        "right-scroll"
+      ],
+      [
+        "left-scroll"
+      ]
+    ],
+    "pink": [
+      [
+        "rim-outer"
+      ]
+    ],
+    "white": [
+      [
+        "right-cornice",
+        "right-tower"
+      ],
+      [
+        "left-cornice",
+        "left-tower"
+      ],
+      [
+        "gatehouse",
+        "high-cornice",
+        "keep"
+      ],
+      [
+        "right-star"
+      ],
+      [
+        "left-star"
+      ],
+      [
+        "right-tower"
+      ],
+      [
+        "right-tower"
+      ],
+      [
+        "left-tower"
+      ],
+      [
+        "gatehouse"
+      ],
+      [
+        "gatehouse"
+      ]
+    ],
+    "light_blue": [
+      [
+        "right-roof"
+      ],
+      [
+        "left-roof"
+      ],
+      [
+        "high-roof"
+      ]
+    ]
+  },
+  "head_pink_integrals": [
+    "front",
+    "rear",
+    "frame",
+    "inner-lip",
+    "bow with both locator sockets filled",
+    "three concealed bow webs",
+    "rim-outer"
+  ],
+  "grip_pink": "R6 handle_purple",
+  "grip_gold": "R6 handle_gold (three bands)"
+}

@@ -1,0 +1,218 @@
+{
+  "units": "mm",
+  "STEP_sha256": "70726956e33561a5fa94226d4839c1d302d30497765ccbd2c4fd2cc669dc6a4e",
+  "STLs": {
+    "head_pink": {
+      "sha256": "2d44fcc8587259ba685739cf523d653bdcf0bb15ff712ef1812c6e4c273ac99c",
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_shells": 1,
+      "bounds_mm": [
+        [
+          -65.0,
+          -78.35,
+          -7.0
+        ],
+        [
+          65.0,
+          61.938,
+          13.99987
+        ]
+      ],
+      "volume_mm3": 66595.780256
+    },
+    "head_white": {
+      "sha256": "82d3085e7c572902d809dd05ce837ff4e5cc9a899ec987b9371c07c76ef871b5",
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_shells": 10,
+      "bounds_mm": [
+        [
+          -46.709,
+          -30.145,
+          2.1
+        ],
+        [
+          46.709,
+          19.194,
+          5.89868
+        ]
+      ],
+      "volume_mm3": 2876.802051
+    },
+    "head_white_scrolls": {
+      "sha256": "85562580437bafaa6255937add33a4acaf9971e6caaf3070745306c2976db979",
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_shells": 2,
+      "bounds_mm": [
+        [
+          -34.922,
+          -36.17,
+          2.9
+        ],
+        [
+          34.922,
+          -15.219,
+          6.2981
+        ]
+      ],
+      "volume_mm3": 1780.066576
+    },
+    "head_gold": {
+      "sha256": "049012e5a39aa980aa8214c1d1813785005c12b51d602c6bb2df29d29c680591",
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_shells": 4,
+      "bounds_mm": [
+        [
+          -19.783,
+          -23.151,
+          2.1
+        ],
+        [
+          28.444,
+          40.743,
+          4.5
+        ]
+      ],
+      "volume_mm3": 343.861224
+    },
+    "head_light_blue": {
+      "sha256": "9628d03f59cc2b775a68118fc5b1524e0bc18d6f1006fd1e9d87afed1f946d28",
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_shells": 3,
+      "bounds_mm": [
+        [
+          -25.955,
+          1.982,
+          2.9
+        ],
+        [
+          27.298,
+          32.736,
+          5.69953
+        ]
+      ],
+      "volume_mm3": 620.241043
+    },
+    "grip_pink": {
+      "sha256": "c72fdeafd4977b47edb1db51e3968c8f4362da17a96efb029134bcc40952d642",
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_shells": 1,
+      "bounds_mm": [
+        [
+          -13.11418,
+          -311.92001,
+          -7.8
+        ],
+        [
+          13.11429,
+          -58.35,
+          9.82746
+        ]
+      ],
+      "volume_mm3": 72741.465099
+    },
+    "grip_gold": {
+      "sha256": "ccc3fec269a901fb65d0e5ee217c73567fd96a1a8c6968cb3a629c3decd7f544",
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_shells": 3,
+      "bounds_mm": [
+        [
+          -15.47985,
+          -293.91,
+          -7.8
+        ],
+        [
+          15.48,
+          -99.64,
+          10.11996
+        ]
+      ],
+      "volume_mm3": 6726.370087
+    }
+  },
+  "connected_components_greater_than_1e-6_mm3": {
+    "head": 1,
+    "grip": 1
+  },
+  "color_overlap_mm3": {
+    "head pink/white": 0.0,
+    "head pink/white_scrolls": 0.0,
+    "head pink/gold": 0.0,
+    "head pink/light_blue": 0.0,
+    "head white/white_scrolls": 0.0001096,
+    "head white/gold": 0.0,
+    "head white/light_blue": 3.1e-06,
+    "head white_scrolls/gold": 0.0,
+    "head white_scrolls/light_blue": 0.0,
+    "head gold/light_blue": 7.9e-06,
+    "grip pink/gold": 0.0
+  },
+  "revised_minus_source_mesh_mm3": 238.880202,
+  "source_minus_revised_mm3": 0.529964,
+  "added_outside_concealed_bow_region_mm3": 1.179259,
+  "mesh_difference_outside_join_and_curved_bow_mm3": 0.0023946,
+  "exposed_bow_exact_STEP_symmetric_difference_mm3": 0.0,
+  "card": {
+    "slot_width_depth_mm": [
+      55.0,
+      1.8
+    ],
+    "card_width_height_mm": [
+      53.98,
+      85.6
+    ],
+    "max_continuous_loading_overlap_mm3_for_nine_offsets_by_thickness_mm": {
+      "0.76": 0.0,
+      "1.2": 0.0
+    },
+    "seated_card_retention": {
+      "0.76": {
+        "at_installed_grip_mm3_by_withdrawal_mm": {
+          "0": 0.0,
+          "0.59": 0.0,
+          "0.7": 0.6571198853424703
+        },
+        "at_upper_stop_mm3_by_insertion_mm": {
+          "0": 0.0,
+          "0.04": 0.0,
+          "0.15": 3.715227015390895
+        }
+      },
+      "1.2": {
+        "at_installed_grip_mm3_by_withdrawal_mm": {
+          "0": 0.0,
+          "0.59": 0.0,
+          "0.7": 1.0355261746245923
+        },
+        "at_upper_stop_mm3_by_insertion_mm": {
+          "0": 0.0,
+          "0.04": 0.0,
+          "0.15": 5.866147919038198
+        }
+      }
+    },
+    "gate_fraction_filled": 1.0
+  },
+  "thread": {
+    "pitch_mm": 3,
+    "withdrawal_mm": 21,
+    "mesh_poses": 169,
+    "max_mesh_interference_mm3": 0.037733,
+    "minimum_rotating_bow_gap_mm": 4.91124,
+    "seven_exact_STEP_intersections_mm3_by_angle": {
+      "0": 0.0,
+      "75": 0.0,
+      "180": 0.0,
+      "450": 0.0,
+      "1080": 0.0,
+      "2160": 0.0,
+      "2520": 0.0
+    }
+  }
+}

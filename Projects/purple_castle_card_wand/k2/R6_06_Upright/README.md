@@ -1,6 +1,14 @@
 # R6 upright star with removable cradle
 
-## Combined adaptive plate for Creality Print
+## One-piece upright head for Creality Print
+
+Open the [one-piece upright head](K2_06_PLA_Castle_R6_One_Piece_Upright.3mf) as a project in Creality Print 7.3.3. The front, rear and card-slot frame share one continuous body with the original relief colors and a removable blue cradle. The head stands 140.29 mm high with the threaded opening toward the bed. The pink bow and threaded grip attach after the cradle comes off. [Connected CAD and cradle removal](../../cad/R6/connected_upright/README.md)
+
+Use the K2 0.6 mm nozzle with PLA loaded A blue, B red, C white and D metallic gold. The 0.20 mm first layer prints directly under both halves of the socket and under the cradle. The saved adaptive profile uses 0.16 and 0.20 mm model layers. Purple sublayers measure 0.08 or 0.10 mm. The castle roof uses 0.08 mm blue and 0.12 mm white.
+
+Creality Print 7.3.3.6461 sliced the project as one object with 802 nominal layers and 2,600 CFS changes. The cradle provides the exterior support, and the card path stays clear of brim and generated support. The pocket roof bridges across 1.80 mm and the longest thread bridge path is 13.02 mm. The slicer estimates 5 days 23 hours and 1.76 kg including purge. Adhesion at the two socket halves, gold point finish, cradle release, color and card and grip fit remain physical checks.
+
+## Earlier three-piece adaptive plate
 
 Open the [combined adaptive plate](K2_06_PLA_Castle_R6_Combined_Adaptive.3mf) as a project in Creality Print 7.3.3. It fits the upright star front with its removable cradle, the flat rear shell and the flat card-slot frame on one K2 plate. The three pieces print separately for the [R6 dry fit and assembly](../../cad/R6/README.md). Use the 0.6 mm nozzle with A blue, B red, C white and D metallic gold PLA.
 

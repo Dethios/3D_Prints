@@ -1,0 +1,241 @@
+{
+  "units": "mm",
+  "exact_reloaded_head_STEP_solids": {
+    "connected_head_purple": 1,
+    "head_gold": 6,
+    "head_cream": 11,
+    "head_blue": 3
+  },
+  "released_core_exact_volume_sum_mm3": 55029.662721,
+  "fused_core_reloaded_STEP_volume_mm3": 55029.627677,
+  "reloaded_cradle_STEP_solids": 1,
+  "core_STL": {
+    "sha256": "af7bbae3a08d9278bda3cfb1464de671875bd9e312ff716934b81ec6c0972d16",
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_shells": 1,
+    "bounds_mm": [
+      [
+        -65.0,
+        -78.35,
+        -7.0
+      ],
+      [
+        65.0,
+        61.938,
+        7.6
+      ]
+    ],
+    "volume_mm3": 55029.631348
+  },
+  "cradle_STL": {
+    "sha256": "ea5e3a0d4472c0b16682174d7463786d3b8743bfcf79d1e594b65bb85f3c0357",
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_shells": 1,
+    "bounds_mm": [
+      [
+        -71.8,
+        -19.0,
+        0.0
+      ],
+      [
+        71.8,
+        18.0,
+        88.0
+      ]
+    ],
+    "volume_mm3": 14046.28014
+  },
+  "head_STEP_sha256": "c1296a647b44654a5e9788b81a9b19c3b8780d02816b4d3e86a9b1daf9259f5e",
+  "cradle_STEP_sha256": "b6c4e414acb46863d7e7c40f4b729a503d8d788cdf9e830dd6cf659dba4d0467",
+  "mesh_core_boolean_differences_to_source_union": {
+    "released_minus_new_mm3": 0.0007764,
+    "new_minus_released_mm3": 0.0016325
+  },
+  "mesh_overlap_with_decoration_mm3": {
+    "head_gold": 0.0,
+    "head_cream": 0.0,
+    "head_blue": 0.0
+  },
+  "combined_head_components_above_1e-7_mm3": 1,
+  "largest_color_island_to_core_gap_mm": {
+    "head_gold": 0.0,
+    "head_cream": 0.0,
+    "head_blue": 0.0
+  },
+  "card": {
+    "slot_width_depth_mm": [
+      55.0,
+      1.8
+    ],
+    "card_width_height_mm": [
+      53.98,
+      85.6
+    ],
+    "max_continuous_loading_overlap_mm3_for_nine_offsets_by_thickness_mm": {
+      "0.76": 0.0,
+      "1.2": 0.0
+    },
+    "seated_card_retention": {
+      "0.76": {
+        "at_installed_grip_mm3_by_withdrawal_mm": {
+          "0": 0.0,
+          "0.59": 0.0,
+          "0.7": 0.6571198853424703
+        },
+        "at_upper_stop_mm3_by_insertion_mm": {
+          "0": 0.0,
+          "0.04": 0.0,
+          "0.15": 3.715227015390895
+        }
+      },
+      "1.2": {
+        "at_installed_grip_mm3_by_withdrawal_mm": {
+          "0": 0.0,
+          "0.59": 0.0,
+          "0.7": 1.0355261746245923
+        },
+        "at_upper_stop_mm3_by_insertion_mm": {
+          "0": 0.0,
+          "0.04": 0.0,
+          "0.15": 5.866147919038198
+        }
+      }
+    },
+    "gate_fraction_filled": 1.0
+  },
+  "fixture": {
+    "static_model_intersection_mm3": 1.4e-07,
+    "keepouts": {
+      "card": {
+        "intersection_mm3": 0.0,
+        "closest_gap_mm": 0.3
+      },
+      "complete_thread": {
+        "intersection_mm3": 0.0,
+        "closest_gap_mm": 0.35
+      }
+    },
+    "bow_land_gap_mm": 0.95599,
+    "bed_head_section_mm2_z0p10": 32.613,
+    "bed_fixture_section_mm2_z0p10": 1911.265,
+    "post_trim_extraction": {
+      "cut_sites": 6,
+      "trimmed_solids": 1,
+      "sampled_poses": 281,
+      "final_offset_mm": [
+        0,
+        -28,
+        -7
+      ],
+      "max_intersection_mm3": 0.0
+    },
+    "wing_start_area_and_overlap_with_cradle_at_z17p45": {
+      "17.7": [
+        {
+          "area_mm2": 6.04477,
+          "bounds_xy_mm": [
+            -39.821,
+            -4.7,
+            -39.026,
+            2.9
+          ],
+          "supported_mm2": 5.35281
+        },
+        {
+          "area_mm2": 6.04477,
+          "bounds_xy_mm": [
+            39.026,
+            -4.7,
+            39.821,
+            2.9
+          ],
+          "supported_mm2": 5.35281
+        }
+      ],
+      "17.74": [
+        {
+          "area_mm2": 14.91541,
+          "bounds_xy_mm": [
+            -40.362,
+            -4.7,
+            -38.399,
+            2.9
+          ],
+          "supported_mm2": 13.20799
+        },
+        {
+          "area_mm2": 14.91541,
+          "bounds_xy_mm": [
+            38.399,
+            -4.7,
+            40.362,
+            2.9
+          ],
+          "supported_mm2": 13.20799
+        }
+      ],
+      "17.78": [
+        {
+          "area_mm2": 20.09142,
+          "bounds_xy_mm": [
+            -40.689,
+            -4.7,
+            -38.046,
+            2.9
+          ],
+          "supported_mm2": 17.78636
+        },
+        {
+          "area_mm2": 20.09142,
+          "bounds_xy_mm": [
+            38.046,
+            -4.7,
+            40.689,
+            2.9
+          ],
+          "supported_mm2": 17.78636
+        }
+      ],
+      "17.82": [
+        {
+          "area_mm2": 24.27276,
+          "bounds_xy_mm": [
+            -40.946,
+            -4.7,
+            -37.752,
+            2.9
+          ],
+          "supported_mm2": 21.07131
+        },
+        {
+          "area_mm2": 24.27276,
+          "bounds_xy_mm": [
+            37.752,
+            -4.7,
+            40.946,
+            2.9
+          ],
+          "supported_mm2": 21.07131
+        }
+      ]
+    }
+  },
+  "screw": {
+    "pitch_mm": 3,
+    "withdrawal_mm": 21,
+    "mesh_poses": 169,
+    "max_mesh_interference_mm3": 0.037733,
+    "minimum_rotating_bow_gap_mm": 4.91124,
+    "seven_exact_STEP_intersections_mm3_by_angle": {
+      "0": 0.0,
+      "75": 0.0,
+      "180": 0.0,
+      "450": 0.0,
+      "1080": 0.0,
+      "2160": 0.0,
+      "2520": 0.0
+    }
+  }
+}

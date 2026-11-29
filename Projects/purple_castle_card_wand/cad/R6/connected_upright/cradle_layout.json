@@ -1,0 +1,625 @@
+{
+  "units": "mm",
+  "fixture": "connected_cradle_blue_A.stl",
+  "fixture_sha256": "ea5e3a0d4472c0b16682174d7463786d3b8743bfcf79d1e594b65bb85f3c0357",
+  "print_from_assembly": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      -1,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      78.35
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "fixture_already_upright": true,
+  "color": "physical blue A",
+  "contacts": [
+    {
+      "kind": "lower-edge gap",
+      "x": -12.8,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 18.8,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": -16.9,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 18.8,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": -21.0,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 18.8,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": -25.1,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 18.8,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": -29.3,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 19.782,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": -33.4,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 18.8956,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": -36.9,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 17.7719,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": -40.0,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 17.5101,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": -43.1,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 18.1515,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": -46.1,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 20.1519,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "bow-land lower edge gap",
+      "x": -16.6,
+      "y_range": [
+        -5.95,
+        -4.99
+      ],
+      "top_z": 26.8632,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "bow-land lower edge gap",
+      "x": -22.5,
+      "y_range": [
+        -5.95,
+        -4.99
+      ],
+      "top_z": 24.8866,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower gold rim edge; gapped",
+      "x": -39.475,
+      "y_range": [
+        -4.15,
+        -2.92
+      ],
+      "top_z": 17.4526,
+      "gap_mm": 0.24
+    },
+    {
+      "kind": "gold curl underside; gapped",
+      "x": -2.5,
+      "y_range": [
+        -5.52,
+        -4.82
+      ],
+      "top_z": 41.9401,
+      "gap_mm": 0.24
+    },
+    {
+      "kind": "gold curl underside; gapped",
+      "x": -27.25,
+      "y_range": [
+        -5.52,
+        -4.82
+      ],
+      "top_z": 45.7454,
+      "gap_mm": 0.24
+    },
+    {
+      "kind": "cuttable structural edge tie",
+      "x": -47.9979,
+      "y_range": [
+        -2.45,
+        -1.65
+      ],
+      "z": 30.35,
+      "nominal_z_height": 0.64
+    },
+    {
+      "kind": "cuttable structural edge tie",
+      "x": -44.0323,
+      "y_range": [
+        -2.45,
+        -1.65
+      ],
+      "z": 54.35,
+      "nominal_z_height": 0.64
+    },
+    {
+      "kind": "cuttable structural edge tie",
+      "x": -64.7676,
+      "y_range": [
+        -2.45,
+        -1.65
+      ],
+      "z": 87.0,
+      "nominal_z_height": 0.64
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": 12.8,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 18.8,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": 16.9,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 18.8,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": 21.0,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 18.8,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": 25.1,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 18.8,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": 29.3,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 19.782,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": 33.4,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 18.8956,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": 36.9,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 17.7719,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": 40.0,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 17.5101,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": 43.1,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 18.1515,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower-edge gap",
+      "x": 46.1,
+      "y_range": [
+        -2.7,
+        -1.38
+      ],
+      "top_z": 20.1519,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "bow-land lower edge gap",
+      "x": 16.6,
+      "y_range": [
+        -5.95,
+        -4.99
+      ],
+      "top_z": 26.8632,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "bow-land lower edge gap",
+      "x": 22.5,
+      "y_range": [
+        -5.95,
+        -4.99
+      ],
+      "top_z": 24.8866,
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "lower gold rim edge; gapped",
+      "x": 39.475,
+      "y_range": [
+        -4.15,
+        -2.92
+      ],
+      "top_z": 17.4526,
+      "gap_mm": 0.24
+    },
+    {
+      "kind": "gold curl underside; gapped",
+      "x": 2.5,
+      "y_range": [
+        -5.52,
+        -4.82
+      ],
+      "top_z": 41.9401,
+      "gap_mm": 0.24
+    },
+    {
+      "kind": "gold curl underside; gapped",
+      "x": 27.25,
+      "y_range": [
+        -5.52,
+        -4.82
+      ],
+      "top_z": 45.7454,
+      "gap_mm": 0.24
+    },
+    {
+      "kind": "cuttable structural edge tie",
+      "x": 47.9979,
+      "y_range": [
+        -2.45,
+        -1.65
+      ],
+      "z": 30.35,
+      "nominal_z_height": 0.64
+    },
+    {
+      "kind": "cuttable structural edge tie",
+      "x": 44.0323,
+      "y_range": [
+        -2.45,
+        -1.65
+      ],
+      "z": 54.35,
+      "nominal_z_height": 0.64
+    },
+    {
+      "kind": "cuttable structural edge tie",
+      "x": 64.7676,
+      "y_range": [
+        -2.45,
+        -1.65
+      ],
+      "z": 87.0,
+      "nominal_z_height": 0.64
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": -12.8,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": -16.9,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": -21.0,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": -25.1,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": -29.3,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": -33.4,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": -36.9,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": -40.0,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": -43.1,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": -46.1,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "full-depth wing starter",
+      "x_range": [
+        -41.55,
+        -37.25
+      ],
+      "y_range": [
+        -2.75,
+        2.75
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": 12.8,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": 16.9,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": 21.0,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": 25.1,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": 29.3,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": 33.4,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": 36.9,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": 40.0,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": 43.1,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "rear lower edge gap",
+      "x": 46.1,
+      "y_range": [
+        1.38,
+        2.7
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "kind": "full-depth wing starter",
+      "x_range": [
+        37.25,
+        41.55
+      ],
+      "y_range": [
+        -2.75,
+        2.75
+      ],
+      "gap_mm": 0.2
+    }
+  ],
+  "exclude_automatic_support_print_xyz_mm": {
+    "card": [
+      [
+        -27.5,
+        -0.9,
+        0
+      ],
+      [
+        27.5,
+        0.9,
+        106.25
+      ]
+    ],
+    "complete_thread": [
+      [
+        -9.5,
+        -7,
+        0
+      ],
+      [
+        9.5,
+        7,
+        31
+      ]
+    ]
+  }
+}

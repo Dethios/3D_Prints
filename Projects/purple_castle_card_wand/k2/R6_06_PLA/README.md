@@ -6,13 +6,13 @@ Open these projects in Creality Print 7.3.3 with the **K2 0.6 mm nozzle** and th
 
 | Project | CFS slots | Tool changes | Creality Print estimate including purge |
 | --- | --- | ---: | --- |
-| [Upright front, rear shell and card-slot frame](../R6_06_Upright/K2_06_PLA_Castle_R6_Combined_Adaptive.3mf) | A, B, C, D | 2,600 | 5d 22h, 1.76 kg |
+| [One-piece upright star head](../R6_06_Upright/K2_06_PLA_Castle_R6_One_Piece_Upright.3mf) | A, B, C, D | 2,600 | 5d 23h, 1.76 kg |
 | [Pink bow](K2_06_PLA_Castle_R6_Pink_Bow_Creality.3mf) | B, C | 40 | 2h 48m, 34.75 g |
 | [Purple and gold threaded grip](K2_06_PLA_Castle_R6_Threaded_Grip_Creality.3mf) | A, B, D | 310 | 21h 24m, 263.82 g |
 
 All three use a 0.20 mm first layer. The bow switches from 0.12 to 0.08 mm whole layers to keep the one-red-to-three-white cadence. The highest bow layer prints in white. The grip uses 0.16 and 0.20 mm adaptive layers, with 0.08 or 0.10 mm blue and red sublayers in the purple core. Slot D prints all three gold bands.
 
-Creality Print 7.3.3.6461 sliced the bow and grip with the original mesh placement, a 4 mm bow brim and a 6 mm grip brim. The slices use the K2 line purge and no prime tower. Color, adhesion and thread fit remain to be checked on the printed parts. [Combined plate settings and checks](../R6_06_Upright/README.md#combined-adaptive-plate-for-creality-print)
+Creality Print 7.3.3.6461 sliced the bow and grip with the original mesh placement, a 4 mm bow brim and a 6 mm grip brim. The slices use the K2 line purge and no prime tower. Color, adhesion and thread fit remain to be checked on the printed parts. [One-piece head settings and checks](../R6_06_Upright/README.md#one-piece-upright-head-for-creality-print)
 
 ## Earlier PrusaSlicer plates
 

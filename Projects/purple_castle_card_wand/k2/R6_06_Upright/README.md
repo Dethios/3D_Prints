@@ -1,5 +1,15 @@
 # R6 upright star with removable cradle
 
+## Combined adaptive plate for Creality Print
+
+Open the [combined adaptive plate](K2_06_PLA_Castle_R6_Combined_Adaptive.3mf) as a project in Creality Print 7.3.3. It fits the upright star front with its removable cradle, the flat rear shell and the flat card-slot frame on one K2 plate. The three pieces print separately for the [R6 dry fit and assembly](../../cad/R6/README.md). Use the 0.6 mm nozzle with A blue, B red, C white and D metallic gold PLA.
+
+The 0.20 mm nominal and first layers use a saved adaptive profile with 0.16 mm in finer regions. The sliced blue/red walls use 0.08 + 0.08 mm or 0.10 + 0.10 mm sublayers. The roof region stays at 0.20 mm, so the 0.08 mm floor gives the roofs 0.08 mm blue and 0.12 mm white. The horizontal rear and frame can show the upper red band on top. The printed color depends on the actual spools and lighting. [Creality sublayer minimum](https://github.com/CrealityOfficial/CrealityPrint/releases/tag/v7.3.2#minimum-thickness-for-color-mixing-sublayers)
+
+Creality Print 7.3.3.6461 sliced all three parts with 802 nominal layers, a 0.08 mm minimum deposited color sublayer and 2,600 physical tool changes. It estimated 5 days 22 hours and 1.76 kg including CFS changes and purge. The toolpaths stay on the bed and the checked support paths clear the card-contact and thread areas. The K2 start sequence selects the first tool and waits for temperature before `LINE_PURGE`. Print time, purge consumption, color, cradle release and card fit remain to be confirmed on the printer.
+
+## Earlier PrusaSlicer trials
+
 This local 0.6 mm PLA trial rotates the four unchanged star-face meshes 90° and prints them together with one disposable blue cradle. Six thin ties brace the star on its outer purple edges. Gapped supports catch the lower star points and curl undersides. The native project adds a small amount of slicer support below the star and blocks support at the threaded throat. The actual support toolpaths clear the card-contact and thread keepouts.
 
 | Project | Purpose | PrusaSlicer toolpath estimate | CFS swaps |

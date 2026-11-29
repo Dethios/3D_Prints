@@ -1,5 +1,7 @@
 # Castle card wand R6 · K2 0.6 mm PLA trials
 
+The [combined Creality Print plate](../R6_06_Upright/README.md#combined-adaptive-plate-for-creality-print) uses the rear shell and card-slot frame here with the upright front, 0.20 mm nominal layers and a 0.08 mm mixed-color sublayer floor.
+
 These PrusaSlicer 2.9.7 projects use one Creality K2 0.6 mm Unicorn nozzle and one four-slot CFS. Load the four spools in the order below for every plate and leave them in those positions. The six production and coupon projects use the exact R6 meshes, part alignment and build transforms from the [0.4 mm ASA projects](../R6/).
 
 **Start with the swatches. The face-up star field is red-dominant in the verified toolpaths, even though its purple recipe alternates red and blue through the print.** ColorMix alternates physical materials by layer. It can produce a different apparent color on closely spaced side or slope bands, depending on the spools, light and viewing distance. A horizontal surface may show the color of its highest layer. [Prusa ColorMix documentation](https://help.prusa3d.com/pl/article/colormix_1210432)

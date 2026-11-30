@@ -1,5 +1,7 @@
 # R6 soft pink angled wand for Creality Print
 
+For the current 0.4 mm nozzle setup, open the [K2 KAMP production plates](../R6_04_Pink_Angled/README.md).
+
 Open each 3MF as a project in Creality Print 7.3.3. Use the K2 0.6 mm nozzle and PLA. The finished wand has two pieces. The pink bow is part of the star head, and the removable grip screws into the original R6 socket to close the card entry.
 
 | Project | Print orientation | CFS changes | Creality Print estimate including purge |

@@ -1,0 +1,105 @@
+{
+  "units": "mm",
+  "coordinates": "print, prior to bed XY placement",
+  "use": "Import the named enforcers and blockers as Orca support modifiers. Translate them together with the corresponding part.",
+  "front_bow_tails": {
+    "type": "support_enforcer",
+    "filename": "front_bow_tails_enforcer.stl",
+    "area_mm2": 263.0653,
+    "bounds_xy_mm": [
+      -27.978,
+      -71.589,
+      27.978,
+      -59.7
+    ],
+    "model_underside_z_mm": 6.0,
+    "enforcer_top_z_mm": 6.32,
+    "tested_support_top_z_mm": 5.8,
+    "vertical_release_poses": 81,
+    "peak_model_overlap_during_downward_release_mm3": 0.0
+  },
+  "rear_open_floor": {
+    "type": "support_enforcer",
+    "filename": "rear_open_floor_enforcer.stl",
+    "area_mm2": 4824.8556,
+    "bounds_xy_mm": [
+      -27.15,
+      -78.35,
+      27.15,
+      27.55
+    ],
+    "model_underside_z_mm": 1.8,
+    "enforcer_top_z_mm": 2.12,
+    "tested_support_top_z_mm": 1.6,
+    "vertical_release_poses": 81,
+    "peak_model_overlap_during_downward_release_mm3": 0.0
+  },
+  "front_bow_transition": {
+    "type": "support_enforcer",
+    "filename": "front_bow_transition_enforcer.stl",
+    "enforcer_top_z_mm": 6.32,
+    "regions": [
+      {
+        "print_floor_z_mm": 2.0,
+        "area_mm2": 118.7712,
+        "print_xy_bounds": [
+          -25.568,
+          -59.35,
+          25.568,
+          -52.414
+        ],
+        "tested_y_pull_mm": 100,
+        "sampled_poses": 101,
+        "peak_head_intersection_mm3": 0.0
+      },
+      {
+        "print_floor_z_mm": 3.8,
+        "area_mm2": 30.4327,
+        "print_xy_bounds": [
+          -26.445,
+          -55.161,
+          26.445,
+          -49.692
+        ],
+        "tested_y_pull_mm": 100,
+        "sampled_poses": 101,
+        "peak_head_intersection_mm3": 0.0
+      }
+    ],
+    "use": "Enable support on model. Pull these hidden supports toward the grip end through the open tail exits."
+  },
+  "thread_blockers": {
+    "front": {
+      "print_xyz_bounds": [
+        [
+          -8.5,
+          -79,
+          0
+        ],
+        [
+          8.5,
+          -57,
+          6.0
+        ]
+      ],
+      "purpose": "Keep support off the female threads. The internal crown has up to 1.48 mm lateral reach.",
+      "filename": "front_thread_blocker.stl"
+    },
+    "rear": {
+      "print_xyz_bounds": [
+        [
+          -8.5,
+          -79,
+          1.86
+        ],
+        [
+          8.5,
+          -57,
+          8.0
+        ]
+      ],
+      "purpose": "Permit support below the split cheeks only. Keep support above the split plane out of the female thread.",
+      "filename": "rear_thread_blocker.stl"
+    }
+  }
+}

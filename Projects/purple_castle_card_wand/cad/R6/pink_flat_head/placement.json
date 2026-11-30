@@ -1,0 +1,129 @@
+{
+  "units": "mm",
+  "head_pieces": 2,
+  "bond_plane_assembly_z_mm": 0.9,
+  "front": {
+    "assembly_to_print_4x4": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        -0.9
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "parts": [
+      {
+        "file": "front_background.stl",
+        "role": "background",
+        "already_in_print_coordinates": false
+      },
+      {
+        "file": "front_accent.stl",
+        "role": "accent",
+        "already_in_print_coordinates": false
+      },
+      {
+        "file": "front_white.stl",
+        "role": "white",
+        "already_in_print_coordinates": false
+      },
+      {
+        "file": "front_white_scrolls.stl",
+        "role": "white_scrolls",
+        "already_in_print_coordinates": false
+      },
+      {
+        "file": "front_light_blue.stl",
+        "role": "light_blue",
+        "already_in_print_coordinates": false
+      },
+      {
+        "file": "front_gold.stl",
+        "role": "gold",
+        "already_in_print_coordinates": false
+      }
+    ],
+    "modifiers": [
+      {
+        "file": "front_bow_tails_enforcer.stl",
+        "type": "support_enforcer",
+        "already_in_print_coordinates": true
+      },
+      {
+        "file": "front_thread_blocker.stl",
+        "type": "support_blocker",
+        "already_in_print_coordinates": true
+      },
+      {
+        "file": "front_bow_transition_enforcer.stl",
+        "type": "support_enforcer",
+        "already_in_print_coordinates": true
+      }
+    ]
+  },
+  "rear": {
+    "assembly_to_print_4x4": [
+      [
+        -1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0.9
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "parts": [
+      {
+        "file": "rear_background.stl",
+        "role": "background",
+        "already_in_print_coordinates": false
+      }
+    ],
+    "modifiers": [
+      {
+        "file": "rear_open_floor_enforcer.stl",
+        "type": "support_enforcer",
+        "already_in_print_coordinates": true
+      },
+      {
+        "file": "rear_thread_blocker.stl",
+        "type": "support_blocker",
+        "already_in_print_coordinates": true
+      }
+    ]
+  }
+}

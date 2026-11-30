@@ -1,0 +1,265 @@
+{
+  "units": "mm",
+  "STEP_sha256": "1b17077ec3d0e10433aa6abb64162a6715ea3b9505d07974c5c38ed3b984997e",
+  "mesh_files": {
+    "front_background": {
+      "sha256": "2317bcb422b6cb961e4fc14e56cb04c92d7b7a4f3f6dacdb8bacd2af64d1358f",
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_shells": 1,
+      "bounds_mm": [
+        [
+          -65.0,
+          -78.35,
+          0.9
+        ],
+        [
+          65.0,
+          61.938,
+          7.6
+        ]
+      ],
+      "volume_mm3": 24382.130316
+    },
+    "front_accent": {
+      "sha256": "8aaa68a2100ef2140ac0303f938f6d50877ef1919ee7ac6a9bce41e16a6ab072",
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_shells": 1,
+      "bounds_mm": [
+        [
+          -65.0,
+          -71.589,
+          2.9
+        ],
+        [
+          65.0,
+          61.938,
+          13.99987
+        ]
+      ],
+      "volume_mm3": 11566.14893
+    },
+    "rear_background": {
+      "sha256": "c2b95d38cced4deb0ae46bfb5802e173ecbee8de1dd9f140ef7d3ca574bcbdd9",
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_shells": 1,
+      "bounds_mm": [
+        [
+          -65.0,
+          -78.35,
+          -7.0
+        ],
+        [
+          65.0,
+          61.938,
+          0.9
+        ]
+      ],
+      "volume_mm3": 30647.501227
+    },
+    "front_white": {
+      "sha256": "82d3085e7c572902d809dd05ce837ff4e5cc9a899ec987b9371c07c76ef871b5",
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_shells": 10,
+      "bounds_mm": [
+        [
+          -46.709,
+          -30.145,
+          2.1
+        ],
+        [
+          46.709,
+          19.194,
+          5.89868
+        ]
+      ],
+      "volume_mm3": 2876.802051
+    },
+    "front_white_scrolls": {
+      "sha256": "85562580437bafaa6255937add33a4acaf9971e6caaf3070745306c2976db979",
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_shells": 2,
+      "bounds_mm": [
+        [
+          -34.922,
+          -36.17,
+          2.9
+        ],
+        [
+          34.922,
+          -15.219,
+          6.2981
+        ]
+      ],
+      "volume_mm3": 1780.066576
+    },
+    "front_light_blue": {
+      "sha256": "9628d03f59cc2b775a68118fc5b1524e0bc18d6f1006fd1e9d87afed1f946d28",
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_shells": 3,
+      "bounds_mm": [
+        [
+          -25.955,
+          1.982,
+          2.9
+        ],
+        [
+          27.298,
+          32.736,
+          5.69953
+        ]
+      ],
+      "volume_mm3": 620.241043
+    },
+    "front_gold": {
+      "sha256": "049012e5a39aa980aa8214c1d1813785005c12b51d602c6bb2df29d29c680591",
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_shells": 4,
+      "bounds_mm": [
+        [
+          -19.783,
+          -23.151,
+          2.1
+        ],
+        [
+          28.444,
+          40.743,
+          4.5
+        ]
+      ],
+      "volume_mm3": 343.861224
+    }
+  },
+  "physical_components_above_1e-6_mm3": {
+    "front": 1,
+    "rear": 1,
+    "bonded": 1
+  },
+  "flat_head_minus_angled_mm3": 0.0003162,
+  "angled_minus_flat_head_mm3": 0.0001057,
+  "front_material_overlap_mm3": {
+    "background / accent": 1.6e-07,
+    "background / white": 0.0,
+    "background / white_scrolls": 0.0,
+    "background / light_blue": 0.0,
+    "background / gold": 0.0,
+    "accent / white": 0.0,
+    "accent / white_scrolls": 0.0,
+    "accent / light_blue": 0.0,
+    "accent / gold": 0.0,
+    "white / white_scrolls": 0.00010959,
+    "white / light_blue": 3.11e-06,
+    "white / gold": 0.0,
+    "white_scrolls / light_blue": 0.0,
+    "white_scrolls / gold": 0.0,
+    "light_blue / gold": 7.88e-06
+  },
+  "bond_plane_assembly_z_mm": 0.9,
+  "bond_area_mm2": 5137.3645,
+  "max_closing_intersection_mm3_61_poses": 0.0,
+  "exposed_bow_STEP_symmetric_difference_mm3": 0.0,
+  "flat_pose_comparison": {
+    "front_face_up": {
+      "section_at_z0p10_mm2": 10041.9433,
+      "bounds_print_xyz_mm": [
+        -65.0,
+        -78.35,
+        -0.0,
+        65.0,
+        61.938,
+        13.09987
+      ],
+      "major_underside_height_mm": 6.0,
+      "overhang_area_beyond_previous_section_plus_0p24_mm2": 773.6395
+    },
+    "rear_pocket_down": {
+      "section_at_z0p10_mm2": 5137.3645,
+      "bounds_print_xyz_mm": [
+        -65.0,
+        -78.35,
+        0.0,
+        65.0,
+        61.938,
+        7.9
+      ],
+      "major_underside_height_mm": 1.8,
+      "overhang_area_beyond_previous_section_plus_0p24_mm2": 4849.6391
+    },
+    "rear_pocket_up": {
+      "section_at_z0p10_mm2": 24.6976,
+      "bounds_print_xyz_mm": [
+        -65.0,
+        -78.35,
+        0.0,
+        65.0,
+        61.938,
+        7.9
+      ],
+      "major_underside_height_mm": 4.1,
+      "overhang_area_beyond_previous_section_plus_0p24_mm2": 9558.6408
+    }
+  },
+  "card": {
+    "slot_width_depth_mm": [
+      55.0,
+      1.8
+    ],
+    "card_width_height_mm": [
+      53.98,
+      85.6
+    ],
+    "max_continuous_loading_overlap_mm3_for_nine_offsets_by_thickness_mm": {
+      "0.76": 0.0,
+      "1.2": 0.0
+    },
+    "seated_card_retention": {
+      "0.76": {
+        "at_installed_grip_mm3_by_withdrawal_mm": {
+          "0": 0.0,
+          "0.59": 0.0,
+          "0.7": 0.6571198853424705
+        },
+        "at_upper_stop_mm3_by_insertion_mm": {
+          "0": 0.0,
+          "0.04": 0.0,
+          "0.15": 3.715227015390895
+        }
+      },
+      "1.2": {
+        "at_installed_grip_mm3_by_withdrawal_mm": {
+          "0": 0.0,
+          "0.59": 0.0,
+          "0.7": 1.035526107104445
+        },
+        "at_upper_stop_mm3_by_insertion_mm": {
+          "0": 0.0,
+          "0.04": 0.0,
+          "0.15": 5.866147919038198
+        }
+      }
+    },
+    "gate_fraction_filled": 1.0
+  },
+  "thread": {
+    "pitch_mm": 3,
+    "withdrawal_mm": 21,
+    "mesh_poses": 169,
+    "max_mesh_interference_mm3": 0.037733,
+    "minimum_rotating_bow_gap_mm": 4.91124,
+    "seven_exact_STEP_intersections_mm3_by_angle": {
+      "0": 0.0,
+      "75": 0.0,
+      "180": 0.0,
+      "450": 0.0,
+      "1080": 0.0,
+      "2160": 0.0,
+      "2520": 0.0
+    }
+  }
+}

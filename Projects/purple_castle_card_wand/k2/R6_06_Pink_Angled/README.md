@@ -5,7 +5,7 @@ Open each 3MF as a project in Creality Print 7.3.3. Use the K2 0.6 mm nozzle and
 | Project | Print orientation | CFS changes | Creality Print estimate including purge |
 | --- | --- | ---: | --- |
 | [Star with integral bow](K2_06_PLA_Castle_R6_Soft_Pink_Angled_Star.3mf) | 65° face-up, apex down | 958 | 2d 21h 33m · 688.48 g |
-| [Threaded grip](K2_06_PLA_Castle_R6_Soft_Pink_Angled_Grip.3mf) | 55°, pommel down | 1,066 | 2d 16h 59m · 711.69 g |
+| [Rounded threaded grip](K2_06_PLA_Castle_R6_Soft_Pink_Rounded_Grip.3mf) | 55°, pommel down | 1,079 | 2d 17h 44m · 717.01 g |
 
 ![Star and grip in their two angled print orientations with the removable cradles highlighted](print_pose_preview.png)
 
@@ -24,6 +24,6 @@ The user-supplied `codex-clipboard-0bbb90d0-08de-4221-aa92-a15d8f0641ad.png` ser
 
 ## Supports and verification
 
-The angled star builds the closed end of the card pocket first and leaves the entry and threaded socket near the top. Three concealed webs under the bow support its lips and knot. The angled grip places the long shaft above a sparse rear cradle, with its thread above the highest brace. Both cradles print in white. Clip the starter neck and the marked rear tabs after cooling, then slide the cradle down in print Z. [Clip locations and CAD checks](../../cad/R6/pink_angled/README.md)
+The angled star builds the closed end of the card pocket first and leaves the entry and threaded socket near the top. Three concealed webs under the bow support its lips and knot. The rounded grip restores the elliptical rear and wraps each gold band around it. Its original twin-rail brace uses eight conformal rear tabs plus the pommel starter. Both cradles print in white. Clip the starter neck and the marked rear tabs after cooling, then slide the cradle down in print Z. [Star clip locations](../../cad/R6/pink_angled/README.md#clipping-and-release) · [Rounded grip clip locations](../../cad/R6/pink_rounded_grip/README.md)
 
 Creality Print 7.3.3.6461 reimported and sliced each project with its exterior cradle and the verified K2 line-purge sequence. The physical toolpaths preserve the 0.08 mm minimum and the assigned color regions. The card loading and grip fit passed digital checks. The cuff has an 8.21 mm slicer-marked overhang path where the model remains attached. Printed color, pommel and cuff finish, adhesion, release and fit remain to be checked physically.

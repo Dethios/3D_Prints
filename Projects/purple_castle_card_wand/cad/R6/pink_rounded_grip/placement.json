@@ -1,0 +1,56 @@
+{
+  "units": "mm",
+  "pieces_in_use": 2,
+  "grip": {
+    "rotation_about_assembly_x_deg": 55,
+    "assembly_to_print_4x4": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.573576436351046,
+        -0.8191520442889918,
+        176.4534832694736
+      ],
+      [
+        0.0,
+        0.8191520442889918,
+        0.573576436351046,
+        257.7341165332498
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "parts": [
+      {
+        "file": "grip_pink.stl",
+        "role": "pink",
+        "already_in_print_coordinates": false
+      },
+      {
+        "file": "grip_gold.stl",
+        "role": "gold",
+        "already_in_print_coordinates": false
+      },
+      {
+        "file": "grip_cradle.stl",
+        "role": "cradle",
+        "already_in_print_coordinates": true
+      }
+    ],
+    "model_lowest_z_mm": 1.2,
+    "fixture_base_z_mm": 0,
+    "cradle_physical_slot": "C",
+    "generated_support": false,
+    "lowest_feature": "pommel",
+    "removal": "Cut the marked small contacts, then move the complete cradle down in print Z."
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "plate": "grip",
+  "units": "mm",
+  "fixture_already_in_print_coordinates": true,
+  "controlled_contacts": [
+    {
+      "kind": "starter neck",
+      "print_cut_box": [
+        -1.0,
+        1.0,
+        -0.97,
+        3.72,
+        0.63,
+        0.9
+      ]
+    },
+    {
+      "kind": "conformal pink rear pad",
+      "assembly_site_xyz_mm": [
+        -3.0,
+        -301.0,
+        -8.789401
+      ],
+      "assembly_cut_box": [
+        -3.64,
+        -2.36,
+        -302.03,
+        -299.97,
+        -9.884713357631808,
+        -9.464713357631808
+      ],
+      "contact_xy_projected_mm2": 1.75
+    },
+    {
+      "kind": "conformal pink rear pad",
+      "assembly_site_xyz_mm": [
+        3.0,
+        -301.0,
+        -8.788706
+      ],
+      "assembly_cut_box": [
+        2.36,
+        3.64,
+        -302.03,
+        -299.97,
+        -9.884916430383658,
+        -9.464916430383658
+      ],
+      "contact_xy_projected_mm2": 1.75
+    },
+    {
+      "kind": "conformal pink rear pad",
+      "assembly_site_xyz_mm": [
+        -3.0,
+        -260.0,
+        -9.135269
+      ],
+      "assembly_cut_box": [
+        -3.64,
+        -2.36,
+        -261.03,
+        -258.97,
+        -10.140702243684856,
+        -9.720702243684856
+      ],
+      "contact_xy_projected_mm2": 1.75
+    },
+    {
+      "kind": "conformal pink rear pad",
+      "assembly_site_xyz_mm": [
+        3.0,
+        -209.0,
+        -9.113384
+      ],
+      "assembly_cut_box": [
+        2.36,
+        3.64,
+        -210.03,
+        -207.97,
+        -10.119605825610716,
+        -9.699605825610716
+      ],
+      "contact_xy_projected_mm2": 1.75
+    },
+    {
+      "kind": "conformal pink rear pad",
+      "assembly_site_xyz_mm": [
+        -3.0,
+        -160.0,
+        -9.093615
+      ],
+      "assembly_cut_box": [
+        -3.64,
+        -2.36,
+        -161.03,
+        -158.97,
+        -10.101600915587493,
+        -9.681600915587493
+      ],
+      "contact_xy_projected_mm2": 1.75
+    },
+    {
+      "kind": "conformal pink rear pad",
+      "assembly_site_xyz_mm": [
+        3.0,
+        -120.0,
+        -9.119083
+      ],
+      "assembly_cut_box": [
+        2.36,
+        3.64,
+        -121.03,
+        -118.97,
+        -10.129916437548633,
+        -9.709916437548634
+      ],
+      "contact_xy_projected_mm2": 1.75
+    },
+    {
+      "kind": "conformal pink rear pad",
+      "assembly_site_xyz_mm": [
+        -3.0,
+        -92.0,
+        -8.906973
+      ],
+      "assembly_cut_box": [
+        -3.64,
+        -2.36,
+        -93.03,
+        -90.97,
+        -9.945668151492507,
+        -9.525668151492507
+      ],
+      "contact_xy_projected_mm2": 1.75
+    },
+    {
+      "kind": "conformal pink rear pad",
+      "assembly_site_xyz_mm": [
+        3.0,
+        -92.0,
+        -8.906696
+      ],
+      "assembly_cut_box": [
+        2.36,
+        3.64,
+        -93.03,
+        -90.97,
+        -9.94536035350224,
+        -9.52536035350224
+      ],
+      "contact_xy_projected_mm2": 1.75
+    }
+  ],
+  "gapped_contacts": [
+    {
+      "kind": "starter shoe wings",
+      "print_bounds_xyz": [
+        [
+          -5.2,
+          -2.4,
+          0
+        ],
+        [
+          5.2,
+          5.8,
+          2.44
+        ]
+      ],
+      "vertical_gap_mm": 0.18
+    }
+  ],
+  "release_direction_print_xyz": [
+    0,
+    0,
+    -1
+  ],
+  "bounds_print_mm": [
+    [
+      -23.0,
+      -2.4,
+      0.0
+    ],
+    [
+      23.0,
+      155.0,
+      178.07436
+    ]
+  ]
+}

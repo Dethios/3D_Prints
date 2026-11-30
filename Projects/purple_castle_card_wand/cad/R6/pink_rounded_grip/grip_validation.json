@@ -1,0 +1,158 @@
+{
+  "units": "mm",
+  "source_STEP_sha256": "70726956e33561a5fa94226d4839c1d302d30497765ccbd2c4fd2cc669dc6a4e",
+  "STEP_sha256": "31616158c94be0185d15a5f815e995e8730d82bed9349a29728fa54b6c1a8a95",
+  "material_meshes": {
+    "grip_pink": {
+      "sha256": "09f158f070d8f878e9b7098bf06ee21721c4bd6cb1d11b330f294196ebb63b87",
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_shells": 1,
+      "bounds_mm": [
+        [
+          -13.11418,
+          -311.92001,
+          -9.82701
+        ],
+        [
+          13.11429,
+          -58.35,
+          9.82746
+        ]
+      ],
+      "volume_mm3": 75495.297524
+    },
+    "grip_gold": {
+      "sha256": "72ae63c43482a452f701c32a9b4bf8d8a35f4d7e67f1884642004852d81beecf",
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_shells": 3,
+      "bounds_mm": [
+        [
+          -15.47985,
+          -293.91,
+          -10.11811
+        ],
+        [
+          15.48,
+          -99.64,
+          10.11996
+        ]
+      ],
+      "volume_mm3": 7400.970666
+    }
+  },
+  "exact_STEP_differences": {
+    "grip_pink": {
+      "STEP_material_behind_former_chord_mm3": 2757.31345,
+      "STEP_volume_delta_ahead_of_former_chord_mm3": 0.0,
+      "STEP_volume_delta_in_seating_guard_mm3": -0.0009558,
+      "mesh_source_minus_revised_mm3": 0.0013046,
+      "mesh_revised_minus_source_mm3": 2753.8337297,
+      "mesh_added_ahead_of_former_chord_mm3": 0.0010343,
+      "former_chord_area_before_mm2": 2561.128928,
+      "former_chord_area_after_mm2": 0.0
+    },
+    "grip_gold": {
+      "STEP_material_behind_former_chord_mm3": 675.203188,
+      "STEP_volume_delta_ahead_of_former_chord_mm3": 0.0,
+      "STEP_volume_delta_in_seating_guard_mm3": 0.0,
+      "mesh_source_minus_revised_mm3": 0.0,
+      "mesh_revised_minus_source_mm3": 674.6005793,
+      "mesh_added_ahead_of_former_chord_mm3": 0.0,
+      "former_chord_area_before_mm2": 454.886249,
+      "former_chord_area_after_mm2": 0.0
+    }
+  },
+  "full_grip_mesh_components": 1,
+  "mesh_color_overlap_mm3": 0.0,
+  "ellipse_sections_by_assembly_y_mm": {
+    "-302.0": {
+      "nominal_x_width_mm": 22.119,
+      "nominal_z_depth_mm": 18.063,
+      "mesh_max_radial_error_36_angles_mm": 0.001627
+    },
+    "-289.0": {
+      "nominal_x_width_mm": 30.96,
+      "nominal_z_depth_mm": 20.24,
+      "mesh_max_radial_error_36_angles_mm": 0.003031
+    },
+    "-200.0": {
+      "nominal_x_width_mm": 23.54555,
+      "nominal_z_depth_mm": 18.84547,
+      "mesh_max_radial_error_36_angles_mm": 0.001982
+    },
+    "-112.5": {
+      "nominal_x_width_mm": 27.4361,
+      "nominal_z_depth_mm": 19.89024,
+      "mesh_max_radial_error_36_angles_mm": 0.002104
+    },
+    "-105.0": {
+      "nominal_x_width_mm": 28.52304,
+      "nominal_z_depth_mm": 20.1887,
+      "mesh_max_radial_error_36_angles_mm": 0.002188
+    },
+    "-92.0": {
+      "nominal_x_width_mm": 24.739,
+      "nominal_z_depth_mm": 18.365,
+      "mesh_max_radial_error_36_angles_mm": 0.001826
+    }
+  },
+  "card": {
+    "slot_width_depth_mm": [
+      55.0,
+      1.8
+    ],
+    "card_width_height_mm": [
+      53.98,
+      85.6
+    ],
+    "max_continuous_loading_overlap_mm3_for_nine_offsets_by_thickness_mm": {
+      "0.76": 0.0,
+      "1.2": 0.0
+    },
+    "seated_card_retention": {
+      "0.76": {
+        "at_installed_grip_mm3_by_withdrawal_mm": {
+          "0": 0.0,
+          "0.59": 0.0,
+          "0.7": 0.6571198853424705
+        },
+        "at_upper_stop_mm3_by_insertion_mm": {
+          "0": 0.0,
+          "0.04": 0.0,
+          "0.15": 3.7152270153908944
+        }
+      },
+      "1.2": {
+        "at_installed_grip_mm3_by_withdrawal_mm": {
+          "0": 0.0,
+          "0.59": 0.0,
+          "0.7": 1.035526107104445
+        },
+        "at_upper_stop_mm3_by_insertion_mm": {
+          "0": 0.0,
+          "0.04": 0.0,
+          "0.15": 5.866147919038231
+        }
+      }
+    },
+    "gate_fraction_filled": 1.0
+  },
+  "thread": {
+    "pitch_mm": 3,
+    "withdrawal_mm": 21,
+    "mesh_poses": 169,
+    "max_mesh_interference_mm3": 0.037733,
+    "minimum_rotating_bow_gap_mm": 4.91124,
+    "seven_exact_STEP_intersections_mm3_by_angle": {
+      "0": 0.0,
+      "75": 0.0,
+      "180": 0.0,
+      "450": 0.0,
+      "1080": 0.0,
+      "2160": 0.0,
+      "2520": 0.0
+    }
+  }
+}

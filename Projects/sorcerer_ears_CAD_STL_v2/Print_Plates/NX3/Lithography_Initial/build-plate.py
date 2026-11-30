@@ -1,3 +1,4 @@
+import argparse
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
@@ -15,8 +16,16 @@ from shapely import affinity
 from shapely.geometry import Polygon
 import trimesh
 
-out=Path(__file__).resolve().parent
-project=out.parents[2]
+project=Path(__file__).resolve().parents[3]
+workspace=project.parents[1]
+parser=argparse.ArgumentParser(description="Build and slice the four-color Sorcerer artwork in OrcaSlicer.")
+parser.add_argument("--out", type=Path, default=workspace/".coordination/orca-sorcerer-artwork")
+args=parser.parse_args()
+out=args.out
+out.mkdir(parents=True,exist_ok=True)
+sys.path.insert(0,str(workspace/"tools"))
+from orca_slice import slice_print
+
 reference=project/"previews/Lithography_20261122/Reference_Match"
 assets=reference/"Transparent_Flat_Artwork"
 sys.path.insert(0,str(project/"CAD"))
@@ -167,10 +176,11 @@ for object_id,(name,dx,dy) in enumerate((("brooms",72,83),("mickey",188,83)),1):
     print(name,checks[name],flush=True)
 
 template=project/"Print_Plates/NX3/Sorcerer_NX3_Relief_Interiors_K2_0p4_CFS.3mf"
-plate=out/"Sorcerer_NX3_Artwork_K2_0p4_4Color_Initial.3mf"
+plate=out/"Sorcerer_NX3_Artwork_K2_0p4_4Color_Layout.3mf"
 patch={"layer_height":"0.12","first_layer_height":"0.12","brim_type":"no_brim",
        "brim_width":"0","skirts":"0","support_material":"0","post_process":"",
-       "wipe_tower":"0","infill_first":"0"}
+       "wipe_tower":"0","infill_first":"0",
+       "filament_colour":";".join(color for _,color in spool.values())}
 with ZipFile(template) as original, ZipFile(plate,"w",compression=ZIP_DEFLATED) as archive:
     for key in ("[Content_Types].xml","_rels/.rels"):
         archive.writestr(key,original.read(key))
@@ -193,3 +203,6 @@ with ZipFile(plate) as z:
 report={"pixels_per_mm":pmm,"nominal_rim_margin_mm":.12,"decoration_thickness_mm":round(thickness,2),
         "four_slots":spool,"parts":checks,"plate_sha256":sha256(plate.read_bytes()).hexdigest()}
 (out/"geometry-verification.json").write_text(json.dumps(report,indent=2)+"\n")
+target=out/"Sorcerer_NX3_Artwork_K2_0p4_4Color_Orca.3mf"
+slice_print(plate,target,printer="k2",nozzle="0.4",materials=["PLA"]*4)
+print(target)

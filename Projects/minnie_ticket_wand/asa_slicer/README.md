@@ -1,6 +1,6 @@
 # Minnie ticket wand ASA plates
 
-Use PrusaSlicer 2.9.7 and the K2 with its 0.4 mm Unicorn nozzle. Use **File → Open Project** to retain the embedded settings, multipart geometry and ColorMix assignments. The virtual recipes are stored in the project and borrow only the two loaded filaments below. [Prusa ColorMix instructions](https://help.prusa3d.com/article/colormix_1210432)
+Generate new prints with the OrcaSlicer builder below and use the K2 with its 0.4 mm Unicorn nozzle. The existing PrusaSlicer 2.9.7 projects record the original layout and ColorMix settings. The blend recipes use only the red and white spools below. [Prusa ColorMix reference](https://help.prusa3d.com/article/colormix_1210432)
 
 | CFS slot | Physical G-code tool | Filament |
 | --- | --- | --- |
@@ -9,7 +9,7 @@ Use PrusaSlicer 2.9.7 and the K2 with its 0.4 mm Unicorn nozzle. Use **File → 
 | C / 3 | T2 | White ASA (#DBD7D6) |
 | D / 4 | T3 | Galaxy Black ASA (#212721) |
 
-The physical spools and printer may display different names from the common **Polymaker ASA** settings used for all three. The second slicer channel is a preset placeholder.
+The archived plates used a common **Polymaker ASA** preset. The Orca builder uses the bundled **Generic ASA** preset for the K2. The second slicer channel is a placeholder.
 
 ## Color swatch
 
@@ -40,5 +40,7 @@ The solid Black shells retained short bridges around the pin seats and neck, wit
 
 The bow's 14 White dots each have only T2 paths in the printable-width sections, with no missing or unsupported White path flags. The upright geometry has roughly 8.9 mm² of first-layer bead area before its brim and supports. Inspect that first layer, both wings and support removal on the backside. Printed shade, purge cleanliness, adhesion and joint fit remain physical checks.
 
-See [preflight.json](preflight.json) for the source and 3MF SHA-256 records and per-plate toolpath evidence. [build_plates.py](build_plates.py) rebuilds the native projects using the current local K2 and ASA presets and the adjoining CAD STLs. [inspect_gcode.py](inspect_gcode.py) audits a CLI export against its input project. The raw trial exports are local scratch files.
+Run [build_plates.py](build_plates.py) with `--out` and `--scratch` to generate OrcaSlicer 3MF and G-code from the adjoining CAD STLs and the bundled K2 0.4 mm and Generic ASA presets. The output filenames end in `_Orca`. Review the layers and CFS assignments in OrcaSlicer before transferring. [Workspace CLI workflow](../../../PRINT_WORKFLOW.md#generate-a-print-with-orcaslicer-cli)
+
+[preflight.json](preflight.json) and [inspect_gcode.py](inspect_gcode.py) record and audit the earlier PrusaSlicer plates. Their preset and toolpath expectations describe that historical workflow.
 

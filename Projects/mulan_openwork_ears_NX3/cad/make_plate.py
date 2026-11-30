@@ -1,7 +1,10 @@
-"""Package the exported ears for PrusaSlicer using the checked Crab NX3 profile."""
+"""Slice the integrated Mulan ears on the Voron with a matching Orca preset."""
+import argparse
 from io import BytesIO
 import math
 from pathlib import Path
+import sys
+import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 import xml.etree.ElementTree as ET
 
@@ -11,7 +14,9 @@ import trimesh
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT.parent / "magnetic_treasure_crab_ears_NX3/Crab_NX3_Voron24_45deg.3mf"
-OUTPUT = ROOT / "Mulan_NX3_Voron24_025mm_45deg.3mf"
+sys.path.insert(0, str(ROOT.parents[1] / "tools"))
+from orca_slice import slice_print
+
 NS = "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"
 ET.register_namespace("", NS)
 
@@ -20,40 +25,14 @@ def xml(node):
     return ET.tostring(node, encoding="utf-8", xml_declaration=True)
 
 
-def main():
+def build_layout(output):
     with ZipFile(PROFILE) as src:
         headers = {key: src.read(key) for key in ("[Content_Types].xml", "_rels/.rels")}
-        cfg = src.read("Metadata/Slic3r_PE.config").decode("utf-8")
-
-    options = dict(line[2:].split(" = ", 1) for line in cfg.splitlines()
-                   if line.startswith("; ") and " = " in line)
-    required = {"nozzle_diameter": "0.5", "layer_height": "0.15",
-                "first_layer_height": "0.25", "post_process": "",
-                "support_material": "0", "brim_width": "0",
-                "bed_shape": "0x0,350x0,350x350,0x350"}
-    for k, v in required.items():
-        if options[k] != v:
-            raise ValueError(f"Review changed profile option: {k}: {options[k]}")
-    # Project-local fine-nozzle settings. Keep the Voron bed, printer
-    # start/end macros and saved installed presets as they were.
-    fine = {
-        "print_settings_id": "Mulan NX3 - 0.25 mm nozzle, 0.08 mm layers",
-        "printer_settings_id": "VictorCustom - 0.25 mm (Mulan project)",
-        "nozzle_diameter": "0.25", "nozzle_high_flow": "0",
-        "layer_height": "0.08", "first_layer_height": "0.15",
-        "min_layer_height": "0.05", "max_layer_height": "0.18",
-        "first_layer_speed": "20", "external_perimeter_speed": "28",
-        "perimeter_speed": "45", "solid_infill_speed": "45",
-        "top_solid_infill_speed": "28", "bridge_speed": "22",
-        "resolution": "0.045", "slice_closing_radius": "0.065",
-    }
-    for key, value in fine.items():
-        cfg = cfg.replace(f"; {key} = {options[key]}", f"; {key} = {value}")
+    cfg = "; support_material = 0\n; brim_width = 0\n"
 
     model = ET.Element("model", {"xmlns": NS, "unit": "millimeter"})
     for k, v in {"slic3rpe:Version3mf": "1", "Title": "Mulan Integrated Ears | NX3",
-                 "Description": "0.25 mm nozzle. Stepped paint relief and integrated five-pocket NX3 ears.",
-                 "Application": "PrusaSlicer-2.9.7"}.items():
+                 "Description": "Stepped paint relief and integrated five-pocket NX3 ears."}.items():
         ET.SubElement(model, "metadata", {"name": k}).text = v
     resources, build = [ET.SubElement(model, x) for x in ("resources", "build")]
     model_cfg = ET.Element("config")
@@ -97,15 +76,30 @@ def main():
     thumb.thumbnail((256, 256), Image.Resampling.LANCZOS)
     png = BytesIO()
     thumb.save(png, format="PNG")
-    with ZipFile(OUTPUT, "w", ZIP_DEFLATED) as out:
+    with ZipFile(output, "w", ZIP_DEFLATED) as out:
         for name, contents in headers.items():
             out.writestr(name, contents)
         out.writestr("3D/3dmodel.model", xml(model))
         out.writestr("Metadata/Slic3r_PE_model.config", xml(model_cfg))
         out.writestr("Metadata/Slic3r_PE.config", cfg)
         out.writestr("Metadata/thumbnail.png", png.getvalue())
-    print(OUTPUT)
     print("Bed bounds:", ranges)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--nozzle", choices=("0.4", "0.5", "0.6"), required=True)
+    parser.add_argument("--material", required=True)
+    parser.add_argument("--process", help="Bundled Orca process preset")
+    args = parser.parse_args()
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="mulan-layout-", dir=args.out.parent) as temp:
+        layout = Path(temp) / "mulan-layout.3mf"
+        build_layout(layout)
+        slice_print(layout, args.out, printer="voron", nozzle=args.nozzle,
+                    materials=[args.material], process_name=args.process)
+    print(args.out)
 
 
 if __name__ == "__main__":

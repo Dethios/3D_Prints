@@ -45,7 +45,7 @@ approved meshes confined the latest changes to the decorative rim and trio
 art. The pocket and nominal assembly checks passed.
 [Geometry report](validation_report.json)
 
-Open the 0.25 mm 3MF as a project after changing the nozzle. PrusaSlicer 2.9.7
+The archived 0.25 mm project records the old nozzle workflow. PrusaSlicer 2.9.7
 sliced it with the project-local VictorCustom PLA profile at 0.08 mm layers,
 0.15 mm first layer, +45° bed rotation and supports off. The actual toolpaths
 use 0.28 mm external perimeters and 0.25 mm top infill. The longest straight
@@ -67,9 +67,11 @@ are the relief inputs. The original medallion photos are optional provenance.
 ```powershell
 python cad/build_ears.py
 python cad/check_exports.py
-python cad/make_plate.py
+python cad/make_plate.py --nozzle 0.4 --material PLA --out "../../.coordination/print/mulan-voron.3mf"
 python cad/make_color_preview.py
 ```
+
+The Orca builder retains the +45° layout and uses the selected nozzle's process preset. Review the relief and magnet-pocket bridges before printing. The Voron toolhead rebuild and retune are pending. [Workspace workflow](../../PRINT_WORKFLOW.md#slice-for-the-voron-2)
 
 Mounting geometry credits are recorded in the
 [Sorcerer attribution file](../sorcerer_ears_CAD_STL_v2/SOURCES_AND_ATTRIBUTION.txt).

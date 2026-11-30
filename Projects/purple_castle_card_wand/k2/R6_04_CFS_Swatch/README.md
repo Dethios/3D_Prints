@@ -1,6 +1,8 @@
 # K2 0.4 mm angled CFS swatch
 
-Open the [calibration 3MF](K2_04_PLA_R6_Angled_CFS_and_Pink_Swatch.3mf) as a project in Creality Print 7.3.3. Fit the 0.4 mm nozzle and load the same PLA spools planned for the wand. A is blue, B is red, C is white, and D is metallic gold.
+The saved Creality Print plates below are reference builds. New print generation uses [the OrcaSlicer CLI workflow](../../../../PRINT_WORKFLOW.md#generate-a-print-with-orcaslicer-cli). Recreate and verify the color recipe in Orca before generating replacements. Orca 2.5.3 lacks the dedicated Creality minimum mixed-sublayer thickness setting.
+
+The [calibration 3MF](K2_04_PLA_R6_Angled_CFS_and_Pink_Swatch.3mf) was authored in Creality Print 7.3.3. Fit the 0.4 mm nozzle and load the same PLA spools planned for the wand. A is blue, B is red, C is white, and D is metallic gold.
 
 Both rows have 60° test faces. The front row is four pink chips. The rear wedge starts its dedicated color-change sequence after the pink chips finish. It prints red to white twice, then blue to white twice, then gold to white twice.
 

@@ -11,7 +11,7 @@ Stock Costco hardware with one four-slot Creality Filament System (CFS) and four
 
 | LAN service | Address |
 | --- | --- |
-| Mainsail dashboard and saved PrusaSlicer Moonraker host | `http://192.168.1.246:4409` |
+| Mainsail dashboard | `http://192.168.1.246:4409` |
 | Fluidd dashboard | `http://192.168.1.246:4408` |
 | Direct Moonraker API | `http://192.168.1.246:7125` |
 

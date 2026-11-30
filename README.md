@@ -6,7 +6,7 @@ CAD sources, printable models, reference assets and validation tools for the Vor
 
 | Printer | Setup | Workflow |
 | --- | --- | --- |
-| Voron 2.4 | PrusaSlicer profiles for 0.4 mm Rapido, 0.5 mm high-flow Bozzle and 0.6 mm high-flow bimetal CHT nozzles | [Prepare a Voron print](#prepare-a-voron-print) |
+| Voron 2.4 | OrcaSlicer CLI baseline for 0.4 mm Rapido, 0.5 mm high-flow Bozzle and 0.6 mm high-flow bimetal CHT. Retune after the toolhead rebuild. | [Prepare a Voron print](#prepare-a-voron-print) |
 | Creality K2 | Stock Costco hardware, 0.2, 0.4, 0.6 and 0.8 mm Unicorn nozzles, and one four-slot CFS | [Slice and print with CFS](PRINT_WORKFLOW.md#slice-and-print-on-the-creality-k2-with-cfs) · [Mainsail at `192.168.1.246:4409` and installed software](Printer/README.md#creality-k2) |
 
 ## Project index
@@ -41,7 +41,7 @@ The earlier magnetic treasure crab ears v3 kit is in Git history at `a9a95b8`. I
 
 - **Autodesk Fusion and Fusion MCP** support interactive CAD design, dimensions and assembly inspection. Preserve the editable design reference and export STEP and print meshes.
 - **CadQuery** supports scripted geometry, reproducible builds and parameter variants. Edit the existing generator when revising a scripted project.
-- **PrusaSlicer** handles orientation, supports, layer inspection and G-code for both printers. Use the matching machine and nozzle preset. The K2 presets support CFS slot assignment and multicolor preview.
+- **OrcaSlicer CLI** generates project 3MF and G-code for both printers. Use the matching machine, nozzle and filament preset. Review toolpaths in OrcaSlicer, including K2 CFS assignments for multicolor work. [CLI workflow](PRINT_WORKFLOW.md#generate-a-print-with-orcaslicer-cli)
 - **Blender is optional** for rendered previews using the included scripts. Use an assembly view or a render from generated geometry when appearance and placement need review.
 
 See [CAD and Print Workflow](PRINT_WORKFLOW.md) for detailed pathway selection and print checks.
@@ -76,7 +76,7 @@ Repo profiles live in [`.codex/agents/`](.codex/agents/). Use a fresh trusted lo
 | [`print-art-designer`](.codex/agents/print-art-designer.toml) | Use scoped visual references, the dimensioned envelope, and keepouts. Return the exact reviewed image and hash, fitted preview, editable CAD inputs, placement and feature measurements, and unresolved defects. | `adaptive_worker` |
 | [`print-process-specialist`](.codex/agents/print-process-specialist.toml) | Use the actual printer, nozzle, material and model revision. Return toolpath evidence, effective settings, CFS mapping when applicable and pending physical checks. | `print3d` |
 
-For each assignment, main records the objective, literal input and exclusive output paths, prerequisites, authorized actions, live tool access, time and retry limits, and the acceptance check. Use an empty write scope for read-only inspection and a verified worktree for complex independent writers. Serialize access to each live Fusion or PrusaSlicer session. Match checks to the actual project, using the [documented build and validation commands](PRINT_WORKFLOW.md#rebuild-and-preview) in an owned worktree or scratch copy when they overwrite files. Main owns the local ledger at `.coordination/ledger.json`, integration and approvals. Printer transfer, firmware changes, print start and publication require authorization covering those actions.
+For each assignment, main records the objective, literal input and exclusive output paths, prerequisites, authorized actions, live tool access, time and retry limits, and the acceptance check. Use an empty write scope for read-only inspection and a verified worktree for complex independent writers. Serialize access to each live Fusion or OrcaSlicer session. Match checks to the actual project, using the [documented build and validation commands](PRINT_WORKFLOW.md#rebuild-and-preview) in an owned worktree or scratch copy when they overwrite files. Main owns the local ledger at `.coordination/ledger.json`, integration and approvals. Printer transfer, firmware changes, print start and publication require authorization covering those actions.
 
 Use the [repository reservation validator](tools/coordination/coordination_ledger.py) for this project's ledger commands. It requires at least High reasoning for `print-art-designer` and `print-cad-designer`, and preserves the orchestrator's choice of any supported model and eligible higher effort. The check applies to ledger reservations. Native dispatch follows the repository's agent instructions. Run `python -m unittest discover -s tools/coordination -v` to verify the reservation rules.
 
@@ -105,14 +105,7 @@ Optional Blender rendering commands are listed in the workflow guide.
 
 ## Prepare a Voron print
 
-Launch `C:\Program Files\Prusa3D\PrusaSlicer\prusa-slicer.exe`. Installed presets are in `C:\Users\vic-l\AppData\Roaming\PrusaSlicer`.
-
-1. Select the installed nozzle's printer profile and matching `Voron PIF - … mm` print preset, then select the intended filament. The saved printer profiles specify Klipper and a 350 × 350 × 320 mm configured envelope. Some existing 3MFs embed a `VictorCustom` profile. Check the selected settings against the installed nozzle and usable volume.
-2. Review the layers for thin details, continuous walls, unsupported islands, bridges and first-layer adhesion. Review imported 3MF printer settings and custom G-code.
-3. Before a physical run of a tolerance-critical part, test a fit coupon or mount strip in the intended material and settings. For digital-only work, record the physical fit check as pending.
-4. Save the configured project as 3MF and export reviewed G-code. Printer transfer and print start are separate actions.
-
-The printer's SSH endpoint is `192.168.1.37`. Use it for authorized diagnostics. Keep credentials and physical-printer secrets out of shared project files.
+Use the [OrcaSlicer CLI workflow](PRINT_WORKFLOW.md#generate-a-print-with-orcaslicer-cli) and the [Voron nozzle and retune guidance](PRINT_WORKFLOW.md#slice-for-the-voron-2). Confirm layer preview and test fit before production.
 
 ## License
 

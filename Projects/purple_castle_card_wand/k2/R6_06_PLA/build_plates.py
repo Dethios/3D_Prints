@@ -6,9 +6,7 @@ import hashlib
 import importlib.util
 import json
 import math
-import os
 from pathlib import Path
-import subprocess
 import sys
 from xml.etree import ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -19,9 +17,9 @@ PROJECT = HERE.parents[1]
 ASSET_ROOT = PROJECT.parents[1]
 ASA = HERE.parent / "R6"
 MINNIE_PACKAGER = ASSET_ROOT / "Projects/minnie_ticket_wand/asa_slicer/build_plates.py"
-SLICER = Path(r"C:\Program Files\Prusa3D\PrusaSlicer\prusa-slicer-console.exe")
-PRESET = "Creality K2 (0.6 mm)"
-PLA_BASE = "Polymaker PolyChroma Matte"
+sys.path.insert(0, str(ASSET_ROOT / "tools"))
+from orca_slice import reslice_native, slice_print
+
 PALETTE = ("#174FBA", "#CF201B", "#F3F3F1", "#C59B4F")
 BLUE, RED, WHITE, GOLD = range(1, 5)
 PURPLE, PINK, LIGHT_BLUE = range(5, 8)
@@ -76,90 +74,19 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def load_base_profile(scratch):
-    help_text = subprocess.run([SLICER, "--help"], check=True, capture_output=True, text=True).stdout
-    if not help_text.startswith("PrusaSlicer-2.9.7 "):
-        raise ValueError("This packager expects PrusaSlicer 2.9.7.")
-    datadir = Path(os.environ["APPDATA"]) / "PrusaSlicer"
-    target = scratch / "resolved_base.ini"
-    arguments = [SLICER, "--datadir", datadir, "--printer-profile", PRESET, "--print-profile", PRESET]
-    for _ in PALETTE:
-        arguments.extend(["--material-profile", PLA_BASE])
-    subprocess.run([*arguments, "--save", target], check=True)
-    base = dict(
-        line.split(" = ", 1)
-        for line in target.read_text(encoding="utf-8").splitlines()
-        if " = " in line and not line.startswith("#")
-    )
-    expected = {
-        "printer_settings_id": PRESET,
-        "print_settings_id": PRESET,
-        "nozzle_diameter": "0.6,0.6,0.6,0.6",
-        "filament_type": "PLA;PLA;PLA;PLA",
-        "single_extruder_multi_material": "1",
-        "single_extruder_multi_material_priming": "0",
-        "wipe_tower": "0",
-        "binary_gcode": "0",
-        "gcode_flavor": "klipper",
-        "gcode_label_objects": "firmware",
-        "post_process": "",
-        "end_gcode": "END_PRINT",
+def effective_config(overrides):
+    return {
+        "extruder_colour": ";".join(PALETTE),
+        "filament_colour": ";".join(PALETTE),
+        "layer_height": "0.12",
+        "first_layer_height": "0.20",
+        "brim_type": "outer_only",
+        "brim_width": "4",
+        "brim_separation": "0.10",
+        "seam_position": "rear",
+        "support_material": "0",
+        **overrides,
     }
-    for key, value in expected.items():
-        if base.get(key) != value:
-            raise ValueError(f"Installed {key} changed. Expected {value!r}, got {base.get(key)!r}.")
-    if "LINE_PURGE" not in base["start_gcode"] or "T{next_extruder}" not in base["toolchange_gcode"]:
-        raise ValueError("Review the installed K2 start and toolchange macros.")
-    return base
-
-
-def effective_config(base, overrides):
-    config = base.copy()
-    config.update(
-        physical_printer_settings_id="",
-        print_host="",
-        printhost_apikey="",
-        printhost_cafile="",
-        extruder_colour=";".join(PALETTE),
-        filament_colour=";".join(PALETTE),
-        filament_settings_id='"Hyper PLA Blue (R6 trial)";"Hyper PLA Red (R6 trial)";'
-                             '"Hyper PLA White (R6 trial)";"PolyLite PLA Pro Metallic Gold (R6 trial)"',
-        filament_density="1.24,1.24,1.24,1.24",
-        extrusion_multiplier="1,1,1,1",
-        filament_max_volumetric_speed="6,6,6,6",
-        first_layer_temperature="215,215,215,215",
-        temperature="210,210,210,210",
-        first_layer_bed_temperature="60,60,60,60",
-        bed_temperature="55,55,55,55",
-        min_fan_speed="65,65,65,65",
-        max_fan_speed="100,100,100,100",
-        bridge_fan_speed="100,100,100,100",
-        full_fan_speed_layer="4,4,4,4",
-        layer_height="0.12",
-        first_layer_height="0.20",
-        max_print_speed="60",
-        max_volumetric_speed="6",
-        first_layer_speed="25",
-        first_layer_infill_speed="25",
-        perimeter_speed="45",
-        external_perimeter_speed="35",
-        small_perimeter_speed="25",
-        infill_speed="60",
-        solid_infill_speed="50",
-        top_solid_infill_speed="35",
-        gap_fill_speed="25",
-        bridge_speed="24",
-        first_layer_acceleration="1200",
-        brim_type="outer_only",
-        brim_width="4",
-        brim_separation="0.10",
-        seam_position="rear",
-        support_material="0",
-        support_material_extruder="0",
-        support_material_interface_extruder="0",
-    )
-    config.update(overrides)
-    return config
 
 
 def recipe(ids):
@@ -209,12 +136,13 @@ def write_native(source, target, config, *, body_tool=PURPLE):
         used_mixes.update(slot for slot in slots if slot in MIXES)
 
     members[MODEL_CONFIG] = ET.tostring(settings, encoding="utf-8", xml_declaration=True)
-    members[CONFIG] = "; generated by PrusaSlicer 2.9.7\n\n" + "".join(
+    members[CONFIG] = "; project layout settings\n\n" + "".join(
         f"; {key} = {value}\n" for key, value in sorted(config.items())
     )
     members.pop(COLOR_MIX, None)
     if used_mixes:
         members[COLOR_MIX] = json.dumps(recipe(used_mixes), indent=2)
+    target.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(target, "w", ZIP_DEFLATED) as archive:
         for name, data in members.items():
             archive.writestr(name, data)
@@ -261,18 +189,12 @@ def build_swatches(target, config, *, control=None):
     builder.package_project(target, items, config)
 
 
-def slice_plate(project, scratch):
-    gcode = scratch / project.with_suffix(".gcode").name
-    invocation = subprocess.run(
-        [SLICER, "--datadir", scratch / "cli", "--export-gcode", "--output", gcode, project],
-        capture_output=True, encoding="utf-8", errors="replace",
-    )
-    log = gcode.with_suffix(".log")
-    log.write_text(invocation.stdout + "\n" + invocation.stderr, encoding="utf-8")
-    print(f"{project.name}: exit {invocation.returncode}", flush=True)
-    if invocation.returncode:
-        raise RuntimeError(f"Check {log}")
-    return gcode
+def slice_plate(project, output, *, nozzle="0.6"):
+    if project.stem.endswith("_Orca"):
+        target = output / f"{project.stem}_resliced.3mf"
+        return reslice_native(project, target, printer="k2", nozzle=nozzle)
+    target = output / f"{project.stem}_Orca.3mf"
+    return slice_print(project, target, printer="k2", nozzle=nozzle, materials=["PLA"] * 4)
 
 
 def main():
@@ -289,19 +211,18 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     args.scratch.mkdir(parents=True, exist_ok=True)
-    (args.scratch / "cli").mkdir(exist_ok=True)
     chosen = args.plate or PLATES
     projects = []
     evidence = {}
-    if not args.slice_only:
-        base = load_base_profile(args.scratch)
+    staging = args.scratch / "layout"
     for name in chosen:
-        project = args.out / f"{PREFIX}{name}.3mf"
-        projects.append(project)
         if args.slice_only:
+            projects.append(args.out / f"{PREFIX}{name}_Orca.3mf")
             continue
-        config = effective_config(base, PLATES[name])
-        overrides = {key: value for key, value in config.items() if base.get(key) != value}
+        project = staging / f"{PREFIX}{name}.3mf"
+        projects.append(project)
+        config = effective_config(PLATES[name])
+        overrides = config
         if name == "ColorMix_Swatches":
             build_swatches(project, config)
             evidence[project.name] = {}
@@ -309,7 +230,7 @@ def main():
             source = ASA / f"K2_04_ASA_Castle_R6_{name}.3mf"
             evidence[project.name] = write_native(source, project, config)
             if args.solid_blue_alternates and name in {"Rear_Shell", "Pocket_Frame", "Threaded_Grip"}:
-                alternate = args.out / f"{PREFIX}{name}_Solid_Blue.3mf"
+                alternate = staging / f"{PREFIX}{name}_Solid_Blue.3mf"
                 evidence[alternate.name] = write_native(source, alternate, config, body_tool=BLUE)
                 evidence[alternate.name]["profile_overrides"] = overrides
                 projects.append(alternate)
@@ -319,13 +240,13 @@ def main():
             ("A_Blue", ("Hyper PLA Blue", BLUE)), ("D_Gold", ("Metallic Gold", GOLD))
         ]:
             control = args.scratch / f"Control_{name}.3mf"
-            build_swatches(control, effective_config(base, PLATES["ColorMix_Swatches"]), control=control_slot)
+            build_swatches(control, effective_config(PLATES["ColorMix_Swatches"]), control=control_slot)
             projects.append(control)
     if evidence:
         (args.scratch / "build.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     if not args.build_only:
         with ThreadPoolExecutor(max_workers=2) as pool:
-            list(pool.map(lambda path: slice_plate(path, args.scratch), projects))
+            list(pool.map(lambda path: slice_plate(path, args.out), projects))
 
 
 if __name__ == "__main__":

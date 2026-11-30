@@ -1,10 +1,12 @@
 # Castle card wand R6 · K2 0.6 mm PLA trials
 
+For new K2 0.6 mm prints, run the [Orca builder](build_plates.py) as shown below. The Creality Print and PrusaSlicer plates are preserved as reference builds.
+
 The [soft-pink two-piece variant for the K2 0.4 mm nozzle](../R6_04_Pink_Angled/README.md) includes the integral bow and the two angled print cradles.
 
-## Creality Print production plates
+## Archived Creality Print plates
 
-Open these projects in Creality Print 7.3.3 with the **K2 0.6 mm nozzle** and the CFS loading order below. The three projects cover the complete R6 wand.
+These plates were prepared in Creality Print 7.3.3 for the **K2 0.6 mm nozzle** and the CFS loading order below. The three projects cover the complete R6 wand.
 
 | Project | CFS slots | Tool changes | Creality Print estimate including purge |
 | --- | --- | ---: | --- |
@@ -78,8 +80,7 @@ From the repository root, use the existing CAD Python environment.
 ```powershell
 $plates = 'Projects/purple_castle_card_wand/k2/R6_06_PLA'
 $scratch = '.coordination/r6-pla-worker'
-& '.venv/Scripts/python.exe' -B "$plates/build_plates.py" --scratch $scratch --verify-end-slots --solid-blue-alternates
-& '.venv/Scripts/python.exe' -B "$plates/audit_plates.py" --scratch $scratch --report "$plates/preflight.json"
+& '.venv/Scripts/python.exe' -B "$plates/build_plates.py" --out "$scratch/orca" --scratch $scratch --verify-end-slots --solid-blue-alternates
 ```
 
 The build and audit use the local ASA plate geometry, the repository's native 3MF and toolpath helpers, and the installed K2 and PLA base presets. G-code and logs go to the scratch directory. The audit also writes physical-tool projections there. These are local trial files.

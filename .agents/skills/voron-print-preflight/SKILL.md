@@ -1,6 +1,6 @@
 ---
 name: voron-print-preflight
-description: Use when checking CAD exports, STL or 3MF models, or PrusaSlicer projects for printing on this workspace's Voron 2, including nozzle compatibility, mounting fit and layer review.
+description: Use when checking CAD exports, STL or 3MF models, or OrcaSlicer projects for printing on this workspace's Voron 2, including nozzle compatibility, mounting fit and layer review.
 ---
 
 # Voron Print Preflight
@@ -11,15 +11,15 @@ Review the requested model through geometry, slicer settings and physical fit ev
 
 Identify the exact revision, intended parts and mating interfaces. Record units, material, installed nozzle when known, load direction, critical dimensions and desired fit. Read existing project instructions and validation reports. Treat measurements and physical test results as evidence, and identify assumptions explicitly.
 
-Inspect the current PrusaSlicer printer, print and filament presets from the documented configuration directory. The documented VictorCustom values are a starting reference. Verify current values, including inherited settings, against the selected project. A third-party 3MF can bring different profiles and custom G-code. An unconfirmed physical nozzle or material leaves the corresponding check pending while geometry work continues.
+Inspect the Orca printer, process and filament presets from the CLI workflow. Use nozzle-matched factory settings as a digital baseline and retune after rebuilding the toolhead. Verify effective settings, including custom G-code in imported projects. An unconfirmed physical nozzle or material leaves the corresponding check pending while geometry work continues.
 
 ## Check geometry and toolpaths
 
 - For scripted model changes, use the project's generator and validator. Use a scratch copy for a preflight-only request because the scripts overwrite exports and reports. Check both process exit status and report contents. The crab report uses a failures array, while the sorcerer report uses a status field.
 - Inspect exported dimensions in millimeters, manifoldness, winding, expected component count and assembly intersections. Check source-derived mounting geometry at original scale. Separate color islands may be intentional. Preserve multipart coordinates and distinguish an assembly preview from individual printable parts.
 - For Fusion designs, inspect body and feature health and compare exported dimensions with CAD. The existing ear validators have project-specific assumptions. Select checks applicable to the actual design.
-- Inspect the selected PrusaSlicer profile and actual layer preview for first-layer contact, missing thin features, wall continuity, unsupported islands, overhangs, bridge spans and access for support removal. Account for the nozzle and extrusion width when evaluating reliefs, stems, walls and holes. Assess orientation against load direction and visible finish.
-- Use local CLI help before constructing automated slicing commands. Work with scratch profile copies or an exported effective configuration. Preserve the user's installed presets and live plater. Check post-processing commands before executing them. A successful slice still needs layer review. If GUI access is unavailable, report the visual check as pending.
+- Inspect the selected Orca profile and actual layer preview for first-layer contact, missing thin features, wall continuity, unsupported islands, overhangs, bridge spans and access for support removal. Account for the nozzle and extrusion width when evaluating reliefs, stems, walls and holes. Assess orientation against load direction and visible finish.
+- Use [the OrcaSlicer CLI launcher](../../../tools/orca_slice.py) in scratch output. Check post-processing commands before executing them. A successful slice still needs layer review. If GUI access is unavailable, report the visual check as pending.
 
 ## Apply Ellis's 45° layout and verify the saved 3MF
 

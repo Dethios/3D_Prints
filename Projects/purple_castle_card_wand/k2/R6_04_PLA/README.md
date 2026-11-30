@@ -1,6 +1,6 @@
 # Castle card wand R6 · split-nozzle K2 PLA plates
 
-Start with the gold-free **0.4 mm** swatch and coupon. Print the 0.4 mm bow, rear and frame in the same session, then make one change to **0.6 mm** for the star face and grip. The face and both grip variants contain Metallic Gold. Use the embedded nozzle-matched PrusaSlicer 2.9.7 project settings.
+Start with the gold-free **0.4 mm** swatch and coupon. Print the 0.4 mm bow, rear and frame in the same session, then make one change to **0.6 mm** for the star face and grip. The face and both grip variants contain Metallic Gold. Generate new 0.4 mm Orca projects with [build_plates_04.py](build_plates_04.py) using `--out` and `--scratch`. The existing PrusaSlicer 3MFs and their recorded estimates are historical references.
 
 **The front still prints face-up and its broad star field is red-dominant.** The flatter field and raised lip expose different top layers. The finer 0.4 mm swatch changes the band spacing on its slope and sides. The tops of the flat samples still show a single spool. [Front physical-tool projection](../R6_06_PLA/Star_Face_Physical_Tools.png) · [Prusa ColorMix documentation](https://help.prusa3d.com/pl/article/colormix_1210432)
 

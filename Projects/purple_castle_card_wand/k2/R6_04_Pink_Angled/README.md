@@ -1,6 +1,8 @@
 # R6 soft-pink wand for the K2 0.4 mm nozzle
 
-Open each plate as a project in Creality Print 7.3.3. Load PLA into CFS slots A blue, B red, C white and D metallic gold. The plates retain the registered 65° star and 55° rounded grip with their removable white cradles.
+The saved Creality Print plates below are reference builds. New print generation uses [the OrcaSlicer CLI workflow](../../../../PRINT_WORKFLOW.md#generate-a-print-with-orcaslicer-cli). Recreate and verify the color recipe in Orca before generating replacements. Orca 2.5.3 lacks the dedicated Creality minimum mixed-sublayer thickness setting.
+
+The reference plates were authored in Creality Print 7.3.3. Load PLA into CFS slots A blue, B red, C white and D metallic gold. The plates retain the registered 65° star and 55° rounded grip with their removable white cradles.
 
 | Plate | CFS changes | Creality Print estimate including purge |
 | --- | ---: | ---: |

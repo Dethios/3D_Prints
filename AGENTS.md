@@ -11,10 +11,10 @@
 
 ## Build and Preview
 
-Use [CAD and Print Workflow](PRINT_WORKFLOW.md) to select CadQuery or Autodesk Fusion MCP, validate the geometry, render a Blender preview when useful, and slice in PrusaSlicer. Confirm the target printer, installed nozzle and material before choosing presets.
+Use [CAD and Print Workflow](PRINT_WORKFLOW.md) to select CadQuery or Autodesk Fusion MCP, validate the geometry, render a Blender preview when useful, and generate prints with OrcaSlicer CLI. Confirm the target printer, installed nozzle and material before choosing presets.
 
-- **Voron 2.4.** Select the printer preset for the installed nozzle and its matching `Voron PIF - … mm` print preset. Active sizes are 0.4 mm Rapido, 0.5 mm high-flow Bozzle and 0.6 mm high-flow bimetal CHT. Some saved plates embed `VictorCustom`. Inspect their effective settings before exporting. See [Prepare a Voron print](README.md#prepare-a-voron-print).
-- **Creality K2.** Use the matching `Creality K2 (… mm)` printer and print presets for the installed 0.2, 0.4, 0.6 or 0.8 mm Unicorn nozzle. The Costco unit has stock hardware and one four-slot CFS. For multicolor, preserve part alignment and verify the slot assignments, toolpaths and K2 startup and shutdown macros. Use [the K2 workflow](PRINT_WORKFLOW.md#slice-and-print-on-the-creality-k2-with-cfs) and [installed software inventory](Printer/README.md#creality-k2). Mainsail is at `192.168.1.246:4409`.
+- **Voron 2.4.** Use the Orca machine and process for the installed 0.4 mm Rapido, 0.5 mm high-flow Bozzle or 0.6 mm high-flow bimetal CHT nozzle. Treat the profiles as provisional until the toolhead rebuild and retune. See [Prepare a Voron print](README.md#prepare-a-voron-print).
+- **Creality K2.** Use the matching bundled Orca machine, process and material presets for the installed 0.2, 0.4, 0.6 or 0.8 mm Unicorn nozzle. Retain their speed and extrusion settings for routine production. For multicolor, preserve part alignment and verify the slot assignments, toolpaths and K2 startup and shutdown macros. Use [the K2 workflow](PRINT_WORKFLOW.md#slice-and-print-on-the-creality-k2-with-cfs) and [installed software inventory](Printer/README.md#creality-k2). Mainsail is at `192.168.1.246:4409`.
 
 Use the [build table](README.md#rebuild-scripted-models) for current Sorcerer, Crab NX3 and small-arm generators and their validation evidence. Run commands from each project folder with the documented Python 3.12 environment. Use a scratch copy for trial builds that overwrite exports or reports. For illustration-led projects kept locally, follow the project's own build and validation instructions.
 
@@ -52,7 +52,7 @@ Proactively dispatch useful bounded inspection, development and validation assig
 - Dispatch `print-process-specialist` for material and nozzle tradeoffs, calibration interpretation, multilayer printability and K2 CFS toolpaths. It can plan against a stable specification and verify once the affected export exists.
 - Reuse `automation` for generator tooling and repeatable checks, `computer_use` for supported UI operations, and a risk-matched `reviewer` for consequential code changes. Use `researcher` or `reviewer_compliance` when maker-source or publication-rights questions warrant a separate assignment.
 
-Use the [repo role profiles](.codex/agents/) for routing. Supply an explicit supported model and effort per assignment. If a repo role is absent from the live tool, use a compatible available role with the same scoped instructions and required reasoning level, and report the fallback. Main can keep routine lookups and non-design integration edits local. Follow native-coordination and use the [assignment contract](README.md#worker-assignments). Verify tools, reserve through the ledger, and serialize Fusion and PrusaSlicer ownership.
+Use the [repo role profiles](.codex/agents/) for routing. Supply an explicit supported model and effort per assignment. If a repo role is absent from the live tool, use a compatible available role with the same scoped instructions and required reasoning level, and report the fallback. Main can keep routine lookups and non-design integration edits local. Follow native-coordination and use the [assignment contract](README.md#worker-assignments). Verify tools, reserve through the ledger, and serialize Fusion and OrcaSlicer ownership.
 
 ## Validation and Review
 

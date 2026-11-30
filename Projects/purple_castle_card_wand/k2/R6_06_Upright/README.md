@@ -1,8 +1,10 @@
 # R6 upright star with removable cradle
 
+The saved Creality Print plates below are reference builds. New print generation uses [the OrcaSlicer CLI workflow](../../../../PRINT_WORKFLOW.md#generate-a-print-with-orcaslicer-cli). Recreate and verify the color recipe in Orca before generating replacements. Orca 2.5.3 lacks the dedicated Creality minimum mixed-sublayer thickness setting.
+
 ## One-piece upright head for Creality Print
 
-Open the [one-piece upright head](K2_06_PLA_Castle_R6_One_Piece_Upright.3mf) as a project in Creality Print 7.3.3. The front, rear and card-slot frame share one continuous body with the original relief colors and a removable blue cradle. The head stands 140.29 mm high with the threaded opening toward the bed. The pink bow and threaded grip attach after the cradle comes off. [Connected CAD and cradle removal](../../cad/R6/connected_upright/README.md)
+The [one-piece upright head](K2_06_PLA_Castle_R6_One_Piece_Upright.3mf) was authored in Creality Print 7.3.3. The front, rear and card-slot frame share one continuous body with the original relief colors and a removable blue cradle. The head stands 140.29 mm high with the threaded opening toward the bed. The pink bow and threaded grip attach after the cradle comes off. [Connected CAD and cradle removal](../../cad/R6/connected_upright/README.md)
 
 Use the K2 0.6 mm nozzle with PLA loaded A blue, B red, C white and D metallic gold. The 0.20 mm first layer prints directly under both halves of the socket and under the cradle. The saved adaptive profile uses 0.16 and 0.20 mm model layers. Purple sublayers measure 0.08 or 0.10 mm. The castle roof uses 0.08 mm blue and 0.12 mm white.
 
@@ -10,7 +12,7 @@ Creality Print 7.3.3.6461 sliced the project as one object with 802 nominal laye
 
 ## Earlier three-piece adaptive plate
 
-Open the [combined adaptive plate](K2_06_PLA_Castle_R6_Combined_Adaptive.3mf) as a project in Creality Print 7.3.3. It fits the upright star front with its removable cradle, the flat rear shell and the flat card-slot frame on one K2 plate. The three pieces print separately for the [R6 dry fit and assembly](../../cad/R6/README.md). Use the 0.6 mm nozzle with A blue, B red, C white and D metallic gold PLA.
+The [combined adaptive plate](K2_06_PLA_Castle_R6_Combined_Adaptive.3mf) was authored in Creality Print 7.3.3. It fits the upright star front with its removable cradle, the flat rear shell and the flat card-slot frame on one K2 plate. The three pieces print separately for the [R6 dry fit and assembly](../../cad/R6/README.md). Use the 0.6 mm nozzle with A blue, B red, C white and D metallic gold PLA.
 
 The 0.20 mm nominal and first layers use a saved adaptive profile with 0.16 mm in finer regions. The sliced blue/red walls use 0.08 + 0.08 mm or 0.10 + 0.10 mm sublayers. The roof region stays at 0.20 mm, so the 0.08 mm floor gives the roofs 0.08 mm blue and 0.12 mm white. The horizontal rear and frame can show the upper red band on top. The printed color depends on the actual spools and lighting. [Creality sublayer minimum](https://github.com/CrealityOfficial/CrealityPrint/releases/tag/v7.3.2#minimum-thickness-for-color-mixing-sublayers)
 

@@ -1,13 +1,11 @@
-"""Build native PrusaSlicer 2.9.7 K2 projects from the installed profiles and CAD exports."""
+"""Build and slice Minnie ASA plates using OrcaSlicer."""
 
 import argparse
 from dataclasses import dataclass, field
 import hashlib
 import json
-import os
 from pathlib import Path
-import subprocess
-import tempfile
+import sys
 from xml.etree import ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -18,9 +16,9 @@ import trimesh
 
 ROOT = Path(__file__).resolve().parent
 CAD = ROOT.parent / "asa_cad"
-SLICER = Path(r"C:\Program Files\Prusa3D\PrusaSlicer\prusa-slicer-console.exe")
-PRESET = "Creality K2 (0.4 mm)"
-FILAMENT = "Polymaker ASA"
+sys.path.insert(0, str(ROOT.parents[2] / "tools"))
+from orca_slice import slice_print
+
 COLORS = ("#BF1A11", "#808080", "#DBD7D6", "#212721")
 BLENDS = {
     5: ("#E8A6B1", 0.25),
@@ -56,94 +54,19 @@ class Item:
     overrides: dict[str, str] = field(default_factory=dict)
 
 
-def load_current_profiles():
-    """Resolve full configurations in the CLI without saving to its profile directory."""
-    help_text = subprocess.run([SLICER, "--help"], check=True, capture_output=True, text=True).stdout
-    if not help_text.startswith("PrusaSlicer-2.9.7 "):
-        raise ValueError("Review 3MF ColorMix compatibility for this slicer version.")
-    datadir = Path(os.environ["APPDATA"]) / "PrusaSlicer"
-    with tempfile.TemporaryDirectory(prefix="minnie-k2-profile-") as temp:
-        output = Path(temp) / "resolved.ini"
-        arguments = [
-            SLICER, "--datadir", datadir, "--printer-profile", PRESET,
-            "--print-profile", PRESET,
-        ]
-        for _ in COLORS:
-            arguments += ["--material-profile", FILAMENT]
-        subprocess.run([*arguments, "--save", output], check=True)
-        config = dict(
-            line.split(" = ", 1)
-            for line in output.read_text(encoding="utf-8").splitlines()
-            if line and not line.startswith("#") and " = " in line
-        )
-    required = {
-        "printer_settings_id": PRESET,
-        "print_settings_id": PRESET,
-        "nozzle_diameter": "0.4,0.4,0.4,0.4",
-        "filament_type": "ASA;ASA;ASA;ASA",
-        "single_extruder_multi_material": "1",
-        "single_extruder_multi_material_priming": "0",
-        "wipe_tower": "0",
-        "binary_gcode": "0",
-        "gcode_flavor": "klipper",
-        "gcode_label_objects": "firmware",
-        "end_gcode": "END_PRINT",
-        "post_process": "",
+def effective_config(overrides):
+    return {
+        "extruder_colour": ";".join(COLORS),
+        "filament_colour": ";".join(COLORS),
+        "layer_height": "0.12",
+        "first_layer_height": "0.20",
+        "brim_type": "outer_only",
+        "brim_width": "4",
+        "brim_separation": "0.10",
+        "seam_position": "rear",
+        "support_material": "0",
+        **overrides,
     }
-    for key, value in required.items():
-        if config.get(key) != value:
-            raise ValueError(f"Review the installed {key}: expected {value!r}, found {config.get(key)!r}")
-    if "LINE_PURGE" not in config["start_gcode"] or "T{next_extruder}" not in config["toolchange_gcode"]:
-        raise ValueError("The installed printer's K2 startup or tool-change macro changed.")
-    return config
-
-
-def effective_config(base, overrides):
-    config = base.copy()
-    config.update(
-        physical_printer_settings_id="",
-        print_host="",
-        printhost_apikey="",
-        printhost_cafile="",
-        extruder_colour=";".join(COLORS),
-        filament_colour=";".join(COLORS),
-        bed_temperature="95,95,95,95",
-        first_layer_bed_temperature="95,95,95,95",
-        chamber_temperature="0,0,0,0",
-        layer_height="0.12",
-        first_layer_height="0.20",
-        max_print_speed="50",
-        max_volumetric_speed="6",
-        first_layer_speed="25",
-        first_layer_infill_speed="25",
-        perimeter_speed="45",
-        external_perimeter_speed="35",
-        small_perimeter_speed="25",
-        infill_speed="50",
-        solid_infill_speed="45",
-        top_solid_infill_speed="35",
-        bridge_speed="22",
-        gap_fill_speed="25",
-        support_material_speed="35",
-        support_material_interface_speed="28",
-        default_acceleration="4500",
-        travel_acceleration="6500",
-        perimeter_acceleration="2200",
-        external_perimeter_acceleration="1500",
-        first_layer_acceleration="1200",
-        min_fan_speed="0,0,0,0",
-        max_fan_speed="0,0,0,0",
-        bridge_fan_speed="0,0,0,0",
-        brim_type="outer_only",
-        brim_width="4",
-        brim_separation="0.10",
-        seam_position="rear",
-        support_material="0",
-        support_material_extruder="0",
-        support_material_interface_extruder="0",
-    )
-    config.update(overrides)
-    return config
 
 
 def add_metadata(parent, scope, name, value):
@@ -254,7 +177,7 @@ def package_project(output, items, config):
             face_start = next_face
         placements[item.name] = placement
 
-    print_config = "; generated by PrusaSlicer 2.9.7\n\n" + "".join(
+    print_config = "; project layout settings\n\n" + "".join(
         f"; {key} = {value}\n" for key, value in sorted(config.items())
     )
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -362,21 +285,22 @@ def main():
     parser.add_argument("--bow-angle", type=float, default=90, help="Bow face angle to the bed in degrees")
     args = parser.parse_args()
     args.scratch.mkdir(parents=True, exist_ok=True)
-    base = load_current_profiles()
+    staging = args.scratch / "layout"
     for plate in args.plate or PROJECTS:
         filename, overrides = PROJECTS[plate]
-        config = effective_config(base, overrides)
+        config = effective_config(overrides)
         items = swatch_items() if plate == "swatches" else production_items(plate, args.bow_angle)
-        placements = package_project(args.out / filename, items, config)
+        source = staging / filename
+        placements = package_project(source, items, config)
+        target = args.out / f"{source.stem}_Orca.3mf"
+        slice_print(source, target, printer="k2", nozzle="0.4", materials=["ASA"] * 4)
         evidence = {
-            "project": filename,
+            "project": target.name,
             "placements": placements,
-            "installed_profile_overrides": {
-                key: value for key, value in config.items() if base.get(key) != value
-            },
+            "project_layout_overrides": config,
         }
         (args.scratch / f"{plate}-build.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
-        print(args.out / filename)
+        print(target)
 
 
 if __name__ == "__main__":

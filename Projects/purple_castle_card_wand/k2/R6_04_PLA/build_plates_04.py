@@ -4,9 +4,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
 import math
-import os
 from pathlib import Path
-import subprocess
 import sys
 from xml.etree import ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -17,7 +15,6 @@ sys.path.insert(0, str(HERE.parent / "R6_06_PLA"))
 import build_plates as common
 
 
-PRESET = "Creality K2 (0.4 mm)"
 PREFIX = "K2_04_PLA_Castle_R6_"
 SHELL_SUPPORT = {**common.SHELL_SUPPORT, "support_material_auto": "1"}
 PLATES = {
@@ -30,52 +27,8 @@ PLATES = {
 ALTERNATES = {"Rear_Shell", "Pocket_Frame"}
 
 
-def load_base_profile(scratch):
-    help_text = subprocess.run(
-        [common.SLICER, "--help"], check=True, capture_output=True, text=True,
-    ).stdout
-    if not help_text.startswith("PrusaSlicer-2.9.7 "):
-        raise ValueError("Review the native 3MF metadata format for this PrusaSlicer version.")
-    datadir = Path(os.environ["APPDATA"]) / "PrusaSlicer"
-    target = scratch / "resolved_base.ini"
-    arguments = [common.SLICER, "--datadir", datadir, "--printer-profile", PRESET, "--print-profile", PRESET]
-    for _ in common.PALETTE:
-        arguments.extend(["--material-profile", common.PLA_BASE])
-    subprocess.run([*arguments, "--save", target], check=True)
-    base = dict(
-        line.split(" = ", 1)
-        for line in target.read_text(encoding="utf-8").splitlines()
-        if " = " in line and not line.startswith("#")
-    )
-    expected = {
-        "printer_settings_id": PRESET,
-        "print_settings_id": PRESET,
-        "nozzle_diameter": "0.4,0.4,0.4,0.4",
-        "filament_type": "PLA;PLA;PLA;PLA",
-        "single_extruder_multi_material": "1",
-        "single_extruder_multi_material_priming": "0",
-        "binary_gcode": "0",
-        "gcode_flavor": "klipper",
-        "gcode_label_objects": "firmware",
-        "post_process": "",
-        "end_gcode": "END_PRINT",
-    }
-    for key, value in expected.items():
-        if base.get(key) != value:
-            raise ValueError(f"Installed {key} changed. Expected {value!r}, got {base.get(key)!r}.")
-    if "LINE_PURGE" not in base["start_gcode"] or "T{next_extruder}" not in base["toolchange_gcode"]:
-        raise ValueError("Review the installed K2 start and toolchange macros.")
-    return base
-
-
-def effective_config(base, overrides):
-    return common.effective_config(base, {
-        "layer_height": "0.10",
-        "wipe_tower": "0",
-        "support_material_speed": "35",
-        "support_material_interface_speed": "28",
-        **overrides,
-    })
+def effective_config(overrides):
+    return common.effective_config({"layer_height": "0.10", **overrides})
 
 
 def build_swatches(target, config):
@@ -121,12 +74,11 @@ def configure_grip_stub(project):
 
 
 def build_projects(out, scratch, chosen):
-    base = load_base_profile(scratch)
     projects = []
     evidence = {}
     for name in chosen:
-        config = effective_config(base, PLATES[name])
-        overrides = {key: value for key, value in config.items() if base.get(key) != value}
+        config = effective_config(PLATES[name])
+        overrides = config
         target = out / f"{PREFIX}{name}.3mf"
         if name == "ColorMix_Swatches":
             build_swatches(target, config)
@@ -157,13 +109,12 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     args.scratch.mkdir(parents=True, exist_ok=True)
-    (args.scratch / "cli").mkdir(exist_ok=True)
-    projects = (sorted(args.out.glob(f"{PREFIX}*.3mf")) if args.slice_only
-                else build_projects(args.out, args.scratch, args.plate or PLATES))
+    projects = ([args.out / f"{PREFIX}{name}_Orca.3mf" for name in args.plate or PLATES] if args.slice_only
+                else build_projects(args.scratch / "layout", args.scratch, args.plate or PLATES))
     if not projects:
         raise ValueError("No R6 0.4 mm PLA projects to slice.")
     with ThreadPoolExecutor(max_workers=2) as pool:
-        list(pool.map(lambda path: common.slice_plate(path, args.scratch), projects))
+        list(pool.map(lambda path: common.slice_plate(path, args.out, nozzle="0.4"), projects))
 
 
 if __name__ == "__main__":

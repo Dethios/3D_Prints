@@ -1,0 +1,199 @@
+{
+  "units": "mm",
+  "source_plate_sha256": "c91e19cc6e2cd3de0091801a85014c4b00231e9478603a2acb15885c482d6469",
+  "mesh_coordinates": "print local, already transformed; translate in XY to arrange",
+  "bow": {
+    "parts": [
+      {
+        "file": "bow_red.stl",
+        "role": "red",
+        "already_in_print_coordinates": true
+      },
+      {
+        "file": "bow_white.stl",
+        "role": "white",
+        "already_in_print_coordinates": true
+      }
+    ],
+    "assembly_to_print_4x4": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        -6.9
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "first_contact_print_z_mm": 0
+  },
+  "rear": {
+    "parts": [
+      {
+        "file": "rear_red.stl",
+        "role": "red",
+        "already_in_print_coordinates": true
+      },
+      {
+        "file": "rear_white.stl",
+        "role": "white",
+        "already_in_print_coordinates": true
+      }
+    ],
+    "assembly_to_print_4x4": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.9
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "first_contact_print_z_mm": 0
+  },
+  "front": {
+    "parts": [
+      {
+        "file": "panel_red.stl",
+        "role": "red",
+        "already_in_print_coordinates": true
+      },
+      {
+        "file": "panel_white.stl",
+        "role": "white",
+        "already_in_print_coordinates": true
+      },
+      {
+        "file": "castle_roofs_blue.stl",
+        "role": "blue",
+        "already_in_print_coordinates": true
+      },
+      {
+        "file": "castle_roofs_white.stl",
+        "role": "white",
+        "already_in_print_coordinates": true
+      },
+      {
+        "file": "front_white.stl",
+        "role": "white",
+        "already_in_print_coordinates": true
+      },
+      {
+        "file": "front_white_scrolls.stl",
+        "role": "white",
+        "already_in_print_coordinates": true
+      },
+      {
+        "file": "front_gold.stl",
+        "role": "gold",
+        "already_in_print_coordinates": true
+      }
+    ],
+    "assembly_to_print_4x4": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        -0.9
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "first_contact_print_z_mm": 0
+  },
+  "grip": {
+    "parts": [
+      {
+        "file": "grip_red.stl",
+        "role": "red",
+        "already_in_print_coordinates": true
+      },
+      {
+        "file": "grip_white.stl",
+        "role": "white",
+        "already_in_print_coordinates": true
+      },
+      {
+        "file": "grip_gold.stl",
+        "role": "gold",
+        "already_in_print_coordinates": true
+      }
+    ],
+    "assembly_to_print_4x4": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        7.8
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "first_contact_print_z_mm": 0
+  }
+}

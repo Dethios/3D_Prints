@@ -1,0 +1,588 @@
+{
+  "filename": "K2_04_PLA_Castle_R6_Stacked_Pink_KAMP_0p10.3mf",
+  "sha256": "53ad83f79b856284e9c26f4903de0d5b81b739ce99e47e19f742788a449bb4cc",
+  "gcode_sha256": "7bfa4a66d8857596621be3f06b113ee1326c4718c68cc5f79fbabb72354bebd2",
+  "orca_version": "2.5.3",
+  "tools": {
+    "3": 150,
+    "2": 78,
+    "1": 87,
+    "0": 13
+  },
+  "nominal_layer_count": 155,
+  "tool_changes": 326,
+  "extrusion_segment_counts_by_z_step_mm": {
+    "0.2": 7317,
+    "0.1": 574951
+  },
+  "modeled_objects": 4,
+  "profile_layer_height_mm": 0.1,
+  "first_layer_mm": 0.2,
+  "segments_by_support_candidate_bbox": {
+    "handle": {
+      "bbox_support_segments": 11707,
+      "max_z_mm": 4.0
+    },
+    "bow": {
+      "bbox_support_segments": 0,
+      "max_z_mm": null
+    },
+    "rear": {
+      "bbox_support_segments": 3859,
+      "max_z_mm": 1.6
+    },
+    "front": {
+      "bbox_support_segments": 0,
+      "max_z_mm": null
+    }
+  },
+  "print_summary": [
+    "total filament used [g] = 108.40",
+    "estimated printing time (normal mode) = 13h 40m 23s"
+  ],
+  "witness_readback": {
+    "handle": [
+      {
+        "name": "Bottom at the build plate",
+        "paths": [
+          {
+            "z": 0.6,
+            "tool": 1,
+            "path_distance": 0.2227
+          },
+          {
+            "z": 0.5,
+            "tool": 2,
+            "path_distance": 0.2678
+          },
+          {
+            "z": 0.4,
+            "tool": 2,
+            "path_distance": 0.0
+          },
+          {
+            "z": 0.3,
+            "tool": 2,
+            "path_distance": 0.0
+          },
+          {
+            "z": 0.2,
+            "tool": 2,
+            "path_distance": 0.2921
+          }
+        ]
+      },
+      {
+        "name": "Shaft crown",
+        "paths": [
+          {
+            "z": 15.6,
+            "tool": 2,
+            "path_distance": 0.1616
+          },
+          {
+            "z": 15.5,
+            "tool": 2,
+            "path_distance": 0.0
+          },
+          {
+            "z": 15.4,
+            "tool": 2,
+            "path_distance": 0.2013
+          },
+          {
+            "z": 15.3,
+            "tool": 2,
+            "path_distance": 0.0
+          },
+          {
+            "z": 15.2,
+            "tool": 2,
+            "path_distance": 0.0
+          },
+          {
+            "z": 15.1,
+            "tool": 1,
+            "path_distance": 0.2227
+          }
+        ]
+      }
+    ],
+    "bow": [
+      {
+        "name": "Knot",
+        "paths": [
+          {
+            "z": 7.1,
+            "tool": 2,
+            "path_distance": 0.2281
+          },
+          {
+            "z": 7.0,
+            "tool": 2,
+            "path_distance": 0.0048
+          },
+          {
+            "z": 6.9,
+            "tool": 2,
+            "path_distance": 0.2096
+          },
+          {
+            "z": 6.8,
+            "tool": 2,
+            "path_distance": 0.1569
+          },
+          {
+            "z": 6.7,
+            "tool": 2,
+            "path_distance": 0.1915
+          },
+          {
+            "z": 6.6,
+            "tool": 1,
+            "path_distance": 0.1774
+          }
+        ]
+      },
+      {
+        "name": "Right loop",
+        "paths": [
+          {
+            "z": 6.1,
+            "tool": 2,
+            "path_distance": 0.1141
+          },
+          {
+            "z": 6.0,
+            "tool": 2,
+            "path_distance": 0.0138
+          },
+          {
+            "z": 5.9,
+            "tool": 2,
+            "path_distance": 0.2063
+          },
+          {
+            "z": 5.8,
+            "tool": 2,
+            "path_distance": 0.0966
+          },
+          {
+            "z": 5.7,
+            "tool": 2,
+            "path_distance": 0.1686
+          },
+          {
+            "z": 5.6,
+            "tool": 1,
+            "path_distance": 0.0311
+          }
+        ]
+      },
+      {
+        "name": "Left loop",
+        "paths": [
+          {
+            "z": 6.1,
+            "tool": 2,
+            "path_distance": 0.0774
+          },
+          {
+            "z": 6.0,
+            "tool": 2,
+            "path_distance": 0.0277
+          },
+          {
+            "z": 5.9,
+            "tool": 2,
+            "path_distance": 0.0663
+          },
+          {
+            "z": 5.8,
+            "tool": 2,
+            "path_distance": 0.1778
+          },
+          {
+            "z": 5.7,
+            "tool": 2,
+            "path_distance": 0.0637
+          },
+          {
+            "z": 5.6,
+            "tool": 1,
+            "path_distance": 0.049
+          }
+        ]
+      },
+      {
+        "name": "Right fold",
+        "paths": [
+          {
+            "z": 4.7,
+            "tool": 2,
+            "path_distance": 0.187
+          },
+          {
+            "z": 4.6,
+            "tool": 2,
+            "path_distance": 0.2725
+          },
+          {
+            "z": 4.5,
+            "tool": 2,
+            "path_distance": 0.0354
+          },
+          {
+            "z": 4.4,
+            "tool": 2,
+            "path_distance": 0.0139
+          },
+          {
+            "z": 4.3,
+            "tool": 2,
+            "path_distance": 0.0284
+          },
+          {
+            "z": 4.2,
+            "tool": 1,
+            "path_distance": 0.2725
+          }
+        ]
+      },
+      {
+        "name": "Left fold",
+        "paths": [
+          {
+            "z": 4.7,
+            "tool": 2,
+            "path_distance": 0.1694
+          },
+          {
+            "z": 4.6,
+            "tool": 2,
+            "path_distance": 0.232
+          },
+          {
+            "z": 4.5,
+            "tool": 2,
+            "path_distance": 0.0664
+          },
+          {
+            "z": 4.4,
+            "tool": 2,
+            "path_distance": 0.0139
+          },
+          {
+            "z": 4.3,
+            "tool": 2,
+            "path_distance": 0.0275
+          },
+          {
+            "z": 4.2,
+            "tool": 1,
+            "path_distance": 0.2417
+          }
+        ]
+      },
+      {
+        "name": "Right tail",
+        "paths": [
+          {
+            "z": 3.9,
+            "tool": 2,
+            "path_distance": 0.0985
+          },
+          {
+            "z": 3.8,
+            "tool": 2,
+            "path_distance": 0.0136
+          },
+          {
+            "z": 3.7,
+            "tool": 2,
+            "path_distance": 0.1519
+          },
+          {
+            "z": 3.6,
+            "tool": 2,
+            "path_distance": 0.1386
+          },
+          {
+            "z": 3.5,
+            "tool": 2,
+            "path_distance": 0.1084
+          },
+          {
+            "z": 3.4,
+            "tool": 1,
+            "path_distance": 0.0109
+          }
+        ]
+      },
+      {
+        "name": "Left tail",
+        "paths": [
+          {
+            "z": 3.9,
+            "tool": 2,
+            "path_distance": 0.0592
+          },
+          {
+            "z": 3.8,
+            "tool": 2,
+            "path_distance": 0.0289
+          },
+          {
+            "z": 3.7,
+            "tool": 2,
+            "path_distance": 0.0282
+          },
+          {
+            "z": 3.6,
+            "tool": 2,
+            "path_distance": 0.1296
+          },
+          {
+            "z": 3.5,
+            "tool": 2,
+            "path_distance": 0.1042
+          },
+          {
+            "z": 3.4,
+            "tool": 1,
+            "path_distance": 0.0011
+          }
+        ]
+      },
+      {
+        "name": "Bottom at the build plate",
+        "paths": [
+          {
+            "z": 0.6,
+            "tool": 1,
+            "path_distance": 0.1281
+          },
+          {
+            "z": 0.5,
+            "tool": 2,
+            "path_distance": 0.001
+          },
+          {
+            "z": 0.4,
+            "tool": 2,
+            "path_distance": 0.0168
+          },
+          {
+            "z": 0.3,
+            "tool": 2,
+            "path_distance": 0.0073
+          },
+          {
+            "z": 0.2,
+            "tool": 2,
+            "path_distance": 0.2024
+          }
+        ]
+      }
+    ],
+    "rear": [
+      {
+        "name": "Bottom at the build plate",
+        "paths": [
+          {
+            "z": 0.6,
+            "tool": 1,
+            "path_distance": 0.0482
+          },
+          {
+            "z": 0.5,
+            "tool": 2,
+            "path_distance": 0.19
+          },
+          {
+            "z": 0.4,
+            "tool": 2,
+            "path_distance": 0.04
+          },
+          {
+            "z": 0.3,
+            "tool": 2,
+            "path_distance": 0.19
+          },
+          {
+            "z": 0.2,
+            "tool": 2,
+            "path_distance": 0.2008
+          }
+        ]
+      }
+    ],
+    "front": [
+      {
+        "name": "Outer rim",
+        "paths": [
+          {
+            "z": 3.8,
+            "tool": 2,
+            "path_distance": 0.141
+          },
+          {
+            "z": 3.7,
+            "tool": 2,
+            "path_distance": 0.2198
+          },
+          {
+            "z": 3.6,
+            "tool": 2,
+            "path_distance": 0.0962
+          },
+          {
+            "z": 3.5,
+            "tool": 2,
+            "path_distance": 0.2198
+          },
+          {
+            "z": 3.4,
+            "tool": 2,
+            "path_distance": 0.0962
+          },
+          {
+            "z": 3.3,
+            "tool": 1,
+            "path_distance": 0.1665
+          }
+        ]
+      },
+      {
+        "name": "Interior field",
+        "paths": [
+          {
+            "z": 2.0,
+            "tool": 2,
+            "path_distance": 0.0791
+          },
+          {
+            "z": 1.9,
+            "tool": 2,
+            "path_distance": 0.1108
+          },
+          {
+            "z": 1.8,
+            "tool": 2,
+            "path_distance": 0.1277
+          },
+          {
+            "z": 1.7,
+            "tool": 1,
+            "path_distance": 0.1223
+          }
+        ]
+      },
+      {
+        "name": "Left roof",
+        "paths": [
+          {
+            "z": 4.8,
+            "tool": 2,
+            "path_distance": 0.0561
+          },
+          {
+            "z": 4.7,
+            "tool": 2,
+            "path_distance": 0.0578
+          },
+          {
+            "z": 4.6,
+            "tool": 2,
+            "path_distance": 0.1005
+          },
+          {
+            "z": 4.5,
+            "tool": 0,
+            "path_distance": 0.1048
+          }
+        ]
+      },
+      {
+        "name": "Right roof",
+        "paths": [
+          {
+            "z": 4.8,
+            "tool": 2,
+            "path_distance": 0.0851
+          },
+          {
+            "z": 4.7,
+            "tool": 2,
+            "path_distance": 0.0635
+          },
+          {
+            "z": 4.6,
+            "tool": 2,
+            "path_distance": 0.1095
+          },
+          {
+            "z": 4.5,
+            "tool": 0,
+            "path_distance": 0.1047
+          }
+        ]
+      },
+      {
+        "name": "High roof",
+        "paths": [
+          {
+            "z": 4.4,
+            "tool": 2,
+            "path_distance": 0.1352
+          },
+          {
+            "z": 4.3,
+            "tool": 2,
+            "path_distance": 0.1031
+          },
+          {
+            "z": 4.2,
+            "tool": 2,
+            "path_distance": 0.1461
+          },
+          {
+            "z": 4.1,
+            "tool": 0,
+            "path_distance": 0.0111
+          }
+        ]
+      },
+      {
+        "name": "Bottom at the build plate",
+        "paths": [
+          {
+            "z": 0.6,
+            "tool": 1,
+            "path_distance": 0.0439
+          },
+          {
+            "z": 0.5,
+            "tool": 2,
+            "path_distance": 0.1877
+          },
+          {
+            "z": 0.4,
+            "tool": 2,
+            "path_distance": 0.1757
+          },
+          {
+            "z": 0.3,
+            "tool": 2,
+            "path_distance": 0.1877
+          },
+          {
+            "z": 0.2,
+            "tool": 2,
+            "path_distance": 0.0419
+          }
+        ]
+      }
+    ]
+  }
+}

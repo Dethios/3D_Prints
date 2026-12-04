@@ -21,7 +21,7 @@ Run each row from its project directory. Builds, validators and preview scripts 
 | Project | Build and validate in order | Render the exported geometry |
 | --- | --- | --- |
 | Earlier crab ears (`magnetic_treasure_crab_ears_v3/`) | `python cad/build_crab_v3.py`, then `python analysis/validate_v3.py` | `blender --background --python-exit-code 1 --python analysis/render_v3.py` |
-| NX3 crab ears (`Projects/magnetic_treasure_crab_ears_NX3/`, local kit) | `python cad/build_crab_nx3.py` with the approved Sorcerer project beside it. Review `validation_report.json` and `slicer_preflight.json`. | Review the supplied previews and the assembly together. |
+| [NX3 crab ears](Projects/magnetic_treasure_crab_ears_NX3/README.md) | `python cad/build_crab_nx3.py` with the approved Sorcerer project beside it. Review the generated `validation_report.json` and check the layer preview after slicing. | Review the finished-kit render and the assembly together. |
 | Sorcerer ears (`Projects/sorcerer_ears_CAD_STL_v2/`) | `python CAD/build_reference_mounts.py`, then `python CAD/check_and_position.py` | `blender --background --python-exit-code 1 --python CAD/render_reference_previews.py` |
 
 For printer rewiring, choose the PUG gland and mount independently for the intended location and hardware. The [rewiring index](Printer/rewiring/README.md) records the local options and maker pages.

@@ -15,26 +15,28 @@ The center base glues to the front of the crown. Its three pockets face forward 
 | glue_on_base_SOURCE_GEOMETRY.stl | 2 |
 | crab_eyes.stl | 1 |
 | center_hat_glue_base_3_of_5.stl | 1 |
-| ear_magnet_fit_test_strip.stl | 1 for a separate ear fit test |
 
 Use **26 magnets, each 6 mm in diameter × 3 mm thick**, for the complete set. Each ear and its band base take five magnets apiece. The eyes and center base take three apiece. The revised center pockets are 6.25 mm in diameter and 3.15 mm deep.
 
 ## Print and assemble
 
 1. Open [the Voron 3MF](Crab_NX3_Voron24_45deg.3mf) as a project. It uses VictorCustom, Polymaker PolyChroma Matte PLA, a 0.5 mm nozzle, 0.15 mm layers, a 0.25 mm first layer and +45° Z rotation. The rings and recessed ear artwork share the print bed. Supports are disabled. The three glue-on bases use 4 mm outer brims.
-2. For a fit test, print the ear strip and one ear base. Dry-fit the center pair and actual magnets before gluing. Remove brims and any first-layer flare that interferes with seating.
+2. Dry-fit the ear and center pairs with the actual magnets before gluing. Remove brims and any first-layer flare that interferes with seating.
 3. Position the ear bases approximately 40° to either side of the crown. Dry-fit all three assemblies together, then bond the center base by its flat back with the pockets facing forward. The actual band determines contact area and final position.
 4. Mark mating magnet polarity and secure the magnets in their pockets. Let the adhesive cure before bringing the parts together. Check seating and retention on the actual headband.
 
-## Validation
+## Reference images
+
+- [Original artwork reference](ChatGPT%20Image%20Nov%2013%2C%202026%2C%2012_43_21%20AM.png)
+- [Finished kit render](previews/crab_nx3_angle.png)
+
+## Release record
 
 All six STL files reloaded as single watertight solids. The ear bases retain the approved NX3 source geometry. The integrated carriers add no interference against the original bases or inside the magnet bores. The geometry check verified 1.05 mm of solid material behind each ear pocket. The revised center pockets align in opposing planes and accept nominal 6 × 3 mm magnet envelopes in CAD. The nominal assembly check found zero intersections between the left, right and center assemblies. Physical fit and retention remain pending.
 
-PrusaSlicer 2.9.7 reopened and sliced the six-part project using its embedded settings. Both gem foundations now reach the build plate. The 25.2 mm bridge beneath the left gem at Z = 1.90 mm is gone from the toolpaths, and the slicer issued no bridge warnings. The estimated print is 5 h and 93 g of PLA. See the [layer preview](previews/Crab_NX3_Voron24_45deg_Layers.png), [geometry report](validation_report.json) and [slicer report](slicer_preflight.json).
+The recorded PrusaSlicer 2.9.7 check sliced the six-part project using its embedded settings, with no bridge warnings and an estimate of 5 h and 93 g of PLA. The detailed geometry and slicer reports, fit coupon, STEP exports and review images are in the Git tree at `7d63288`.
 
-The mesh review shows the reloaded STL surfaces from the front, from below and at an angle. [Rim joins](previews/rim-carrier-joins.png) · [Left coin close-up](previews/left-coin-closeup.png) · [Claw supports](previews/claw-support-joins.png) · [Ear details](previews/stl-review-1.png) · [Ear undersides and eyes](previews/stl-review-2.png) · [Receivers and fit strip](previews/stl-review-3.png)
-
-Run [the generator](cad/build_crab_nx3.py) with Python 3.12 and the sibling Sorcerer project's CAD requirements. The generator reads the approved ear geometry from that project.
+[The design source](cad/build_crab_nx3.py) uses the approved mounting geometry from the sibling Sorcerer project and supplies shared geometry functions to the [Mulan NX3 build](../mulan_openwork_ears_NX3/cad/build_ears.py).
 
 ## Source credit
 

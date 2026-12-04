@@ -14,7 +14,7 @@ CAD sources, printable models, reference assets and validation tools for the Vor
 | Project | Contents |
 | --- | --- |
 | [Sorcerer ears](Projects/sorcerer_ears_CAD_STL_v2/READ_ME_FIRST.txt) | NX3 print files, uniform-rim ears and 3D center hats, plus CAD and source references for the NX3 and Tim J mounting families. Generate the Tim J STLs before slicing that family. |
-| [Treasure crab ears for NX3](Projects/magnetic_treasure_crab_ears_NX3/README.md) | Integrated five-pocket ear carriers, a matched three-pocket crown base and eye unit, a Voron 3MF, and digital validation reports. |
+| [Treasure crab ears for NX3](Projects/magnetic_treasure_crab_ears_NX3/README.md) | Final Voron 3MF and loose STLs, reference images, and source attribution. |
 | [Small-arm clamp adapter](Projects/small_arm_40x40_clamp_adapter/README.md) | CAD source, STEP and STL for an 18 × 18 mm holder on a 40 × 40 mm clamp. Physical assembly fit is pending. |
 | [Chube hotend integration](Projects/Chube_Hotend_Integration/README.md) | A4T cowling adaptation for the Chube Air UHF and CW2/Tap, with source references and print files. |
 | [Sorcerer hat](Projects/sorcerer_hat/README.md) | Standalone hat with separate moon and star geometry. |
@@ -98,7 +98,7 @@ If the configured uv cache is inaccessible, add `--no-cache` immediately after `
 | --- | --- | --- |
 | Sorcerer ears, base mounting families | Run `python CAD/build_reference_mounts.py`, then `python CAD/check_and_position.py`. | `validation_results.json` and the variant's assembly previews. |
 | Sorcerer NX3, uniform-rim ears and 3D center hats | Choose the variant and its generator in [the print and build notes](Projects/sorcerer_ears_CAD_STL_v2/READ_ME_FIRST.txt). | The variant's `CAD/NX3/.../validation.json` and print-part coordinates. |
-| Treasure crab ears for NX3 | Run `python cad/build_crab_nx3.py` with the Sorcerer ears project beside it. | `validation_report.json` and a fresh layer check of the affected parts. The checked-in `slicer_preflight.json` records the tracked plate. |
+| Treasure crab ears for NX3 | Run `python cad/build_crab_nx3.py` with the Sorcerer ears project beside it. | The generator writes `validation_report.json`. The project README links the release record and identifies the historical slicer report. |
 | Small-arm clamp adapter | Run `python build_adapter.py`. | STEP and reloaded STL dimensions, hole pattern, counterbores and print orientation. |
 
 Optional Blender rendering commands are listed in the workflow guide.
